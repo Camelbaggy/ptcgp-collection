@@ -130,6 +130,8 @@ class HoloWidgetLarge : HoloWidgetBase() {
     )
 
     override fun build(context: Context, s: JSONObject?, minW: Int, maxH: Int): RemoteViews {
+        // Agrandi en hauteur (pleine page) : le contenu du « tableau de bord » remplit la place au lieu de laisser du vide.
+        if (maxH >= HoloWidgetDash.TALL_H) return HoloWidgetDash().buildDash(context, s, maxH)
         val v = RemoteViews(context.packageName, R.layout.holo_widget_large)
         v.setImageViewResource(R.id.holo_w_icon, context.applicationInfo.icon)
         v.setOnClickPendingIntent(R.id.holo_w_add, WidgetData.open(context, "#/ajout", 2))
@@ -166,19 +168,23 @@ class HoloWidgetLarge : HoloWidgetBase() {
  * dépend de la hauteur du widget, pour ne jamais étirer de cases vides.
  */
 class HoloWidgetDash : HoloWidgetBase() {
-    private companion object {
-        const val DEFAULT_H = 560
-        const val FIXED_H = 28 + 36 + 82 + 60 // marges, en-tête, anneau, compteurs (dp)
-        const val TITLE_H = 24
-        const val BOOSTER_H = 49
-        const val SET_H = 26
-        const val EVENT_H = TITLE_H + 51
-        const val MAX_SETS = 8
-        const val MIN_SETS_WITH_EVENT = 3
-        const val HOUR = 3_600_000L
+    companion object {
+        /** Hauteur (dp) à partir de laquelle le widget « détaillé » affiche lui aussi le tableau de bord. */
+        const val TALL_H = 380
+        private const val DEFAULT_H = 560
+        private const val FIXED_H = 28 + 36 + 82 + 60 // marges, en-tête, anneau, compteurs (dp)
+        private const val TITLE_H = 24
+        private const val BOOSTER_H = 49
+        private const val SET_H = 26
+        private const val EVENT_H = TITLE_H + 51
+        private const val MAX_SETS = 12
+        private const val MIN_SETS_WITH_EVENT = 3
+        private const val HOUR = 3_600_000L
     }
 
-    override fun build(context: Context, s: JSONObject?, minW: Int, maxH: Int): RemoteViews {
+    override fun build(context: Context, s: JSONObject?, minW: Int, maxH: Int): RemoteViews = buildDash(context, s, maxH)
+
+    fun buildDash(context: Context, s: JSONObject?, maxH: Int): RemoteViews {
         val v = RemoteViews(context.packageName, R.layout.holo_widget_dash)
         v.setImageViewResource(R.id.holo_w_icon, context.applicationInfo.icon)
         v.setOnClickPendingIntent(R.id.holo_w_add, WidgetData.open(context, "#/ajout", 2))

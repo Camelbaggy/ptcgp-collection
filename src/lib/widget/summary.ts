@@ -83,7 +83,7 @@ export function widgetSummary(
   }
 }
 
-export const MAX_WIDGET_SETS = 8
+export const MAX_WIDGET_SETS = 12
 export const MAX_WIDGET_EVENTS = 4
 
 /** Extensions promo et spéciales (P-A, SP1…) : pas de barre de progression. */
