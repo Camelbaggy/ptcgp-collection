@@ -31,6 +31,7 @@ object WidgetData {
     private const val KEY_SUMMARY = "summary"
     private const val SITE = "https://camelbaggy.github.io/ptcgp-collection/"
     private const val PACK_MAX_H = 200
+    private const val SMALL_MAX_H = 72
 
     /** Tous les widgets proposés (Android les liste séparément ; Nicolas choisit lequel poser). */
     val PROVIDERS = listOf(
@@ -38,6 +39,7 @@ object WidgetData {
         HoloWidgetCollection::class.java,
         HoloWidgetBooster::class.java,
         HoloWidgetLarge::class.java,
+        HoloWidgetDash::class.java,
     )
 
     private val io = Executors.newSingleThreadExecutor()
@@ -51,7 +53,12 @@ object WidgetData {
         refresh(app)
         val urls = mutableListOf<String>()
         val arr = json.optJSONArray("boosters")
-        if (arr != null) for (i in 0 until arr.length()) arr.optJSONObject(i)?.optString("image")?.takeIf { it.isNotEmpty() }?.let { urls.add(it) }
+        if (arr != null) for (i in 0 until arr.length()) {
+            val b = arr.optJSONObject(i) ?: continue
+            for (k in listOf("image", "emblem")) b.optString(k).takeIf { it.isNotEmpty() }?.let { urls.add(it) }
+        }
+        val sets = json.optJSONObject("dash")?.optJSONArray("sets")
+        if (sets != null) for (i in 0 until sets.length()) sets.optJSONObject(i)?.optString("logo")?.takeIf { it.isNotEmpty() }?.let { urls.add(it) }
         io.execute { syncImages(app, urls) }
     }
 
@@ -71,6 +78,9 @@ object WidgetData {
 
     private fun dir(context: Context) = File(context.filesDir, "holo-widget")
     private fun fileFor(context: Context, url: String) = File(dir(context), "pack-${Integer.toHexString(url.hashCode())}.png")
+
+    /** Image (pack, emblème, logo) déjà téléchargée, ou null. */
+    fun bitmap(context: Context, url: String?): Bitmap? = packBitmap(context, url)
 
     /** Image du pack déjà téléchargée, ou null. */
     fun packBitmap(context: Context, url: String?): Bitmap? {
@@ -96,7 +106,9 @@ object WidgetData {
                     conn.disconnect()
                 }
                 val raw = decoded ?: throw IllegalStateException("image illisible")
-                val h = minOf(PACK_MAX_H, raw.height)
+                // Packs en 200 px de haut ; logos et emblèmes, petits sur le widget, en 72 px (mémoire des widgets limitée).
+                val maxH = if (url.contains("/packs/")) PACK_MAX_H else SMALL_MAX_H
+                val h = minOf(maxH, raw.height)
                 val w = maxOf(1, raw.width * h / raw.height)
                 val bmp = if (h == raw.height) raw else Bitmap.createScaledBitmap(raw, w, h, true)
                 f.parentFile?.mkdirs()

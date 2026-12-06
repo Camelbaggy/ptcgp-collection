@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Grand widget « Tableau de bord » : pleine page par défaut (4 × 5), redimensionnable. Relu toutes les 3 h
+     pour que « finit dans … » de l'évènement reste juste. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="250dp"
+    android:minHeight="320dp"
+    android:minResizeWidth="250dp"
+    android:minResizeHeight="250dp"
+    android:targetCellWidth="4"
+    android:targetCellHeight="5"
+    android:resizeMode="horizontal|vertical"
+    android:updatePeriodMillis="10800000"
+    android:initialLayout="@layout/holo_widget_dash"
+    android:previewLayout="@layout/holo_widget_dash"
+    android:description="@string/holo_widget_description_dash"
+    android:widgetCategory="home_screen" />
