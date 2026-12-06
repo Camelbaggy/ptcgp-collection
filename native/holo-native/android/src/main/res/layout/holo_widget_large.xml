@@ -113,9 +113,8 @@
     <LinearLayout
         android:id="@+id/holo_w_next"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
+        android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        android:layout_weight="1"
         android:orientation="vertical"
         android:visibility="gone">
 
@@ -132,8 +131,7 @@
         <LinearLayout
             android:id="@+id/holo_w_row1"
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
+            android:layout_height="44dp"
             android:layout_marginTop="5dp"
             android:background="@drawable/holo_widget_row"
             android:gravity="center_vertical"
@@ -173,8 +171,7 @@
         <LinearLayout
             android:id="@+id/holo_w_row2"
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
+            android:layout_height="44dp"
             android:layout_marginTop="5dp"
             android:background="@drawable/holo_widget_row"
             android:gravity="center_vertical"
@@ -214,8 +211,7 @@
         <LinearLayout
             android:id="@+id/holo_w_row3"
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
+            android:layout_height="44dp"
             android:layout_marginTop="5dp"
             android:background="@drawable/holo_widget_row"
             android:gravity="center_vertical"

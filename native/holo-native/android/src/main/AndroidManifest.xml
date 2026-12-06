@@ -12,7 +12,7 @@
             android:exported="false"
             android:foregroundServiceType="mediaProjection" />
 
-        <!-- Widgets d'écran d'accueil (4 au choix, HoloWidget.kt) : données envoyées par l'appli (WidgetData) -->
+        <!-- Widgets d'écran d'accueil (5 au choix, HoloWidget.kt) : données envoyées par l'appli (WidgetData) -->
         <receiver
             android:name=".HoloWidget"
             android:exported="false"
@@ -56,6 +56,17 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/holo_widget_large_info" />
+        </receiver>
+        <receiver
+            android:name=".HoloWidgetDash"
+            android:exported="false"
+            android:label="@string/holo_widget_label_dash">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/holo_widget_dash_info" />
         </receiver>
     </application>
 </manifest>
