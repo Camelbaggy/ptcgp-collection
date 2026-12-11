@@ -1,49 +1,65 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Une ligne « À ouvrir en premier » du grand widget : pack, emblème, nom, chance de nouvelle carte. Hauteur fixe. -->
+<!-- Un booster « À ouvrir en premier » du grand widget : ligne de 44 dp (pack, emblème, nom, chance de nouvelle carte),
+     puis, si la place le permet, ses cartes manquantes les plus probables (holo_widget_dash_card, ajoutées par addView). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/holo_w_b"
     android:layout_width="match_parent"
-    android:layout_height="44dp"
+    android:layout_height="wrap_content"
     android:layout_marginTop="5dp"
     android:background="@drawable/holo_widget_row"
-    android:gravity="center_vertical"
-    android:orientation="horizontal"
+    android:orientation="vertical"
     android:paddingStart="8dp"
     android:paddingEnd="10dp">
 
-    <ImageView
-        android:id="@+id/holo_w_b_pack"
-        android:layout_width="24dp"
-        android:layout_height="34dp"
-        android:contentDescription="@null"
-        android:scaleType="fitCenter"
-        android:src="@drawable/holo_widget_pack" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
 
-    <ImageView
-        android:id="@+id/holo_w_b_emblem"
-        android:layout_width="20dp"
-        android:layout_height="20dp"
-        android:layout_marginStart="8dp"
-        android:contentDescription="@null"
-        android:scaleType="fitCenter" />
+        <ImageView
+            android:id="@+id/holo_w_b_pack"
+            android:layout_width="24dp"
+            android:layout_height="34dp"
+            android:contentDescription="@null"
+            android:scaleType="fitCenter"
+            android:src="@drawable/holo_widget_pack" />
 
-    <TextView
-        android:id="@+id/holo_w_b_label"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
-        android:layout_weight="1"
-        android:maxLines="1"
-        android:ellipsize="end"
-        android:textColor="@color/holo_widget_text"
-        android:textSize="13sp" />
+        <ImageView
+            android:id="@+id/holo_w_b_emblem"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_marginStart="8dp"
+            android:contentDescription="@null"
+            android:scaleType="fitCenter" />
 
-    <TextView
-        android:id="@+id/holo_w_b_pct"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:maxLines="1"
-        android:textColor="@color/holo_widget_ok"
-        android:textSize="13sp"
-        android:textStyle="bold" />
+        <TextView
+            android:id="@+id/holo_w_b_label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:textColor="@color/holo_widget_text"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/holo_w_b_pct"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:textColor="@color/holo_widget_ok"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/holo_w_b_cards"
+        android:layout_width="match_parent"
+        android:layout_height="74dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingBottom="6dp"
+        android:visibility="gone" />
 </LinearLayout>

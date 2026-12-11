@@ -4,12 +4,16 @@
  * 3 s après le dernier changement, ou tout de suite quand l'appli passe en arrière-plan. Ne rend rien.
  */
 import { useContext, useEffect } from 'react'
+import { useLiveQuery } from 'dexie-react-hooks'
 import { emblemFile, packUrl } from '../assets'
+import { cardImageUrl, db } from '../db'
+import { periodStart, todayKey } from '../stats'
+import { setIdOf } from '../setId'
 import { BoostersContext, CardsContext, OwnedContext, RatesContext, SetsContext, WishlistContext } from '../dataContext'
 import { shortEventName } from '../events/display'
 import { translateEventName } from '../events/translate'
 import { useEvents } from '../../features/events/useEvents'
-import { widgetDashboard, widgetKey, widgetSummary } from '../widget/summary'
+import { LUCK_DAYS, widgetDashboard, widgetKey, widgetLuck, widgetSummary } from '../widget/summary'
 import { HoloNative } from './holoNative'
 import { REMOTE_BASE } from './platform'
 
@@ -17,8 +21,7 @@ const DELAY_MS = 3000
 let lastKey = ''
 let unsupported = false
 
-// Le natif télécharge les images lui-même : URL absolues du site publié (logos et emblèmes ne sont pas des fichiers qu'il peut lire dans l'APK).
-const remoteLogo = (setId: string) => `${REMOTE_BASE}logos/${encodeURIComponent(setId)}.webp`
+// Le natif télécharge les images lui-même : URL absolues du site publié (les emblèmes ne sont pas des fichiers qu'il peut lire dans l'APK).
 const remoteEmblem = (boosterId: string) => `${REMOTE_BASE}emblems/${emblemFile(boosterId)}`
 
 export default function WidgetBridge() {
@@ -29,6 +32,12 @@ export default function WidgetBridge() {
   const sets = useContext(SetsContext)
   const wishlist = useContext(WishlistContext)
   const { events } = useEvents()
+  // Journal des 30 derniers jours (jauge « Chance ») ; un jour de marge, le filtre exact est fait par `widgetLuck`.
+  const history = useLiveQuery(() => {
+    const from = periodStart(LUCK_DAYS, todayKey()) ?? ''
+    const d = new Date(from + 'T00:00:00'); d.setDate(d.getDate() - 1)
+    return db.history.where('date').aboveOrEqual(d.toISOString()).toArray()
+  }, [])
 
   useEffect(() => {
     if (!cards || !boosters || !rates || !owned || cards.raw.length === 0) return
@@ -36,12 +45,12 @@ export default function WidgetBridge() {
     const flush = () => {
       if (done || unsupported) return
       done = true
-      const s = widgetSummary(cards.raw, boosters.list, rates, owned, packUrl, remoteEmblem)
-      if (sets) {
-        const ctx = { sets, cards: cards.raw }
-        s.dash = widgetDashboard(sets, cards.raw, owned, wishlist ?? [], events, Date.now(), remoteLogo,
-          (e) => shortEventName(translateEventName(e.name, ctx)))
-      }
+      const s = widgetSummary(cards.raw, boosters.list, rates, owned, packUrl, remoteEmblem, cardImageUrl)
+      const ctx = { sets: sets ?? [], cards: cards.raw }
+      const boosterSet = (id: string) => boosters.byId.get(id)?.setId ?? setIdOf(id)
+      const luck = history ? widgetLuck(history, cards.byId, boosterSet, rates, todayKey()) : undefined
+      s.dash = widgetDashboard(cards.raw, owned, wishlist ?? [], events, Date.now(),
+        (e) => shortEventName(translateEventName(e.name, ctx)), luck)
       const key = widgetKey(s)
       if (key === lastKey) return
       lastKey = key
@@ -51,7 +60,7 @@ export default function WidgetBridge() {
     const onHide = () => { if (document.visibilityState === 'hidden') flush() }
     document.addEventListener('visibilitychange', onHide)
     return () => { clearTimeout(t); document.removeEventListener('visibilitychange', onHide) }
-  }, [cards, boosters, rates, owned, sets, wishlist, events])
+  }, [cards, boosters, rates, owned, sets, wishlist, events, history])
 
   return null
 }
