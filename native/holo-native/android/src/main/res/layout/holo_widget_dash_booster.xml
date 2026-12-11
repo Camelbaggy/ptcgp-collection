@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Un booster « À ouvrir en premier » du grand widget : ligne de 44 dp (pack, emblème, nom, chance de nouvelle carte),
+<!-- Un booster « À ouvrir en premier » du grand widget : ligne de 44 dp (pack, emblème, nom avec complétion et cartes manquantes, chance de nouvelle carte à 2 décimales),
      puis, si la place le permet, ses cartes manquantes les plus probables (holo_widget_dash_card, ajoutées par addView). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/holo_w_b"
@@ -12,6 +12,7 @@
     android:paddingEnd="10dp">
 
     <LinearLayout
+        android:id="@+id/holo_w_b_head"
         android:layout_width="match_parent"
         android:layout_height="44dp"
         android:gravity="center_vertical"
@@ -33,16 +34,33 @@
             android:contentDescription="@null"
             android:scaleType="fitCenter" />
 
-        <TextView
-            android:id="@+id/holo_w_b_label"
+        <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
             android:layout_weight="1"
-            android:maxLines="1"
-            android:ellipsize="end"
-            android:textColor="@color/holo_widget_text"
-            android:textSize="13sp" />
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/holo_w_b_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:textColor="@color/holo_widget_text"
+                android:textSize="13sp" />
+
+            <!-- Complétion du booster et cartes manquantes (2026-12-11) -->
+            <TextView
+                android:id="@+id/holo_w_b_sub"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:textColor="@color/holo_widget_muted"
+                android:textSize="11sp"
+                android:visibility="gone" />
+        </LinearLayout>
 
         <TextView
             android:id="@+id/holo_w_b_pct"

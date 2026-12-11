@@ -8,6 +8,7 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
 import android.graphics.Typeface
+import android.net.Uri
 import android.os.Bundle
 import android.text.SpannableString
 import android.text.Spanned
@@ -51,11 +52,18 @@ abstract class HoloWidgetBase : AppWidgetProvider() {
         }
     }
 
+    /** Le widget « détaillé » agrandi affiche le tableau de bord : même lien d'accueil explicite. */
+    protected var tall = false
+    private fun tallRoot(): String? = if (tall) "#/" else null
+
     /** Vrai pendant un second essai d'affichage, allégé (sans miniatures de cartes). */
     protected var lite = false
 
+    /** Accueil par défaut ; le tableau de bord ouvre explicitement « #/ » (sinon l'appli revient sur la dernière page vue). */
+    protected open val rootHash: String? = null
+
     private fun withRoot(context: Context, v: RemoteViews): RemoteViews {
-        v.setOnClickPendingIntent(R.id.holo_w_root, WidgetData.open(context, null, 1))
+        v.setOnClickPendingIntent(R.id.holo_w_root, WidgetData.open(context, rootHash ?: tallRoot(), 1))
         return v
     }
 
@@ -153,7 +161,8 @@ class HoloWidgetLarge : HoloWidgetBase() {
 
     override fun build(context: Context, s: JSONObject?, minW: Int, maxH: Int): RemoteViews {
         // Agrandi en hauteur (pleine page) : le contenu du « tableau de bord » remplit la place au lieu de laisser du vide.
-        if (maxH >= HoloWidgetDash.TALL_H) return HoloWidgetDash().buildDash(context, s, minW, maxH, lite)
+        tall = maxH >= HoloWidgetDash.TALL_H
+        if (tall) return HoloWidgetDash().buildDash(context, s, minW, maxH, lite)
         val v = RemoteViews(context.packageName, R.layout.holo_widget_large)
         v.setImageViewResource(R.id.holo_w_icon, context.applicationInfo.icon)
         v.setOnClickPendingIntent(R.id.holo_w_add, WidgetData.open(context, "#/ajout", 2))
@@ -209,6 +218,8 @@ class HoloWidgetDash : HoloWidgetBase() {
         private val ZONE_COLORS = intArrayOf(0xFFEF7A35.toInt(), 0xFFE69F00.toInt(), 0xFF8D97AD.toInt(), 0xFF92CF63.toInt(), 0xFF4CC27E.toInt())
     }
 
+    override val rootHash: String = "#/"
+
     override fun build(context: Context, s: JSONObject?, minW: Int, maxH: Int): RemoteViews = buildDash(context, s, minW, maxH, lite)
 
     fun buildDash(context: Context, s: JSONObject?, minW: Int, maxH: Int, lite: Boolean = false): RemoteViews {
@@ -231,6 +242,9 @@ class HoloWidgetDash : HoloWidgetBase() {
             (if (missing > 0) "${WidgetData.int(missing)} à trouver" else "Collection complète !") +
                 " · ${String.format(WidgetData.fr, "%.0f", s.optDouble("pct2") * 100)} % avec 2e copie",
         )
+
+        // Chaque partie ouvre sa page (demande de Nicolas, 2026-12-11) : le reste du widget ouvre l'accueil.
+        v.setOnClickPendingIntent(R.id.holo_w_hero, WidgetData.open(context, "#/collection", 9))
 
         val dash = s.optJSONObject("dash")
         if (dash != null) {
@@ -269,8 +283,16 @@ class HoloWidgetDash : HoloWidgetBase() {
             val emb = WidgetData.bitmap(context, b.optString("emblem"))
             if (emb != null) row.setImageViewBitmap(R.id.holo_w_b_emblem, emb) else row.setViewVisibility(R.id.holo_w_b_emblem, View.GONE)
             row.setTextViewText(R.id.holo_w_b_label, b.optString("label"))
-            row.setTextViewText(R.id.holo_w_b_pct, WidgetData.pct(b.optDouble("pNew")))
-            row.setOnClickPendingIntent(R.id.holo_w_b, WidgetData.open(context, "#/ajout", 2))
+            row.setTextViewText(R.id.holo_w_b_pct, pct2(b.optDouble("pNew")))
+            val bTotal = b.optInt("total")
+            if (bTotal > 0) {
+                val bMissing = b.optInt("missing")
+                val done = String.format(WidgetData.fr, "%.0f", Math.floor((bTotal - bMissing) * 100.0 / bTotal))
+                row.setTextViewText(R.id.holo_w_b_sub, "$done % · $bMissing manquante${if (bMissing > 1) "s" else ""}")
+                row.setViewVisibility(R.id.holo_w_b_sub, View.VISIBLE)
+            }
+            val bid = b.optString("id")
+            row.setOnClickPendingIntent(R.id.holo_w_b_head, WidgetData.open(context, "#/ajout?booster=${Uri.encode(bid)}", 1000 + (bid.hashCode() and 0x3FF)))
             row.removeAllViews(R.id.holo_w_b_cards)
             val cards = b.optJSONArray("cards")
             if (rowsLeft > 0 && cards != null && cards.length() > 0) {
@@ -283,6 +305,8 @@ class HoloWidgetDash : HoloWidgetBase() {
                     if (bmp != null) cell.setImageViewBitmap(R.id.holo_w_c_img, bmp)
                     else cell.setTextViewText(R.id.holo_w_c_num, c.optString("id").substringAfterLast('-'))
                     cell.setTextViewText(R.id.holo_w_c_pct, chance(c.optDouble("p")))
+                    val cid = c.optString("id")
+                    cell.setOnClickPendingIntent(R.id.holo_w_c, WidgetData.open(context, "#/collection?carte=${Uri.encode(cid)}", 2000 + (cid.hashCode() and 0xFFFFF)))
                     row.addView(R.id.holo_w_b_cards, cell)
                 }
             }
@@ -326,8 +350,11 @@ class HoloWidgetDash : HoloWidgetBase() {
         return v
     }
 
-    /** « 4,7 % » ou « 0,35 % » sous une carte. */
-    private fun chance(p: Double): String = String.format(WidgetData.fr, if (p * 100 >= 1) "%.1f %%" else "%.2f %%", p * 100)
+    /** Pourcentage à deux décimales (« 2,23 % »), demandé par Nicolas pour les chances par pack. */
+    private fun pct2(p: Double): String = String.format(WidgetData.fr, "%.2f %%", p * 100)
+
+    /** Chance de tirer une carte, sous sa miniature : deux décimales. */
+    private fun chance(p: Double): String = pct2(p)
 
     private fun parseColor(hex: String): Int = try { android.graphics.Color.parseColor(hex) } catch (_: Exception) { 0xFFA794FF.toInt() }
 

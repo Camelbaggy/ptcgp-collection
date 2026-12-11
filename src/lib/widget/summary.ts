@@ -16,6 +16,8 @@ export interface WidgetBooster {
   pNew: number
   /** cartes encore manquantes dans ce booster */
   missing: number
+  /** cartes du booster (complétion = (total − missing) / total) */
+  total: number
   /** image du pack (URL absolue), vide s'il n'y en a pas */
   image: string
   /** emblème du booster (URL absolue) ; absent des résumés plus anciens */
@@ -87,6 +89,7 @@ export function widgetSummary(
       label: `${b.setId} · ${b.name}`,
       pNew: a.legacyNew,
       missing: a.total - a.owned,
+      total: a.total,
       image: imageUrl(b.id),
       ...(emblem ? { emblem: emblem(b.id) } : {}),
       ...(cardImage ? { cards: missingByChance(b.id, cards, rates, owned, cardImage) } : {}),
