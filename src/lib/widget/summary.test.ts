@@ -22,7 +22,7 @@ describe('widgetSummary', () => {
     expect(s.pct).toBeCloseTo(0.2)
     expect(s.pct2).toBeCloseTo(0.2)
     expect(s.boosters.map((b) => b.id)).toEqual(['B2', 'B1'])
-    expect(s.boosters[0]).toMatchObject({ label: 'S · Deux', missing: 2, image: 'https://x/B2.webp' })
+    expect(s.boosters[0]).toMatchObject({ label: 'S · Deux', missing: 2, total: 2, image: 'https://x/B2.webp' })
     expect(s.boosters[0].pNew).toBeGreaterThan(s.boosters[1].pNew)
   })
   it('booster complet : absent de la liste', () => {

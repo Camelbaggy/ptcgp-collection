@@ -269,7 +269,14 @@ class HoloWidgetDash : HoloWidgetBase() {
             val emb = WidgetData.bitmap(context, b.optString("emblem"))
             if (emb != null) row.setImageViewBitmap(R.id.holo_w_b_emblem, emb) else row.setViewVisibility(R.id.holo_w_b_emblem, View.GONE)
             row.setTextViewText(R.id.holo_w_b_label, b.optString("label"))
-            row.setTextViewText(R.id.holo_w_b_pct, WidgetData.pct(b.optDouble("pNew")))
+            row.setTextViewText(R.id.holo_w_b_pct, pct2(b.optDouble("pNew")))
+            val bTotal = b.optInt("total")
+            if (bTotal > 0) {
+                val bMissing = b.optInt("missing")
+                val done = String.format(WidgetData.fr, "%.0f", Math.floor((bTotal - bMissing) * 100.0 / bTotal))
+                row.setTextViewText(R.id.holo_w_b_sub, "$done % · $bMissing manquante${if (bMissing > 1) "s" else ""}")
+                row.setViewVisibility(R.id.holo_w_b_sub, View.VISIBLE)
+            }
             row.setOnClickPendingIntent(R.id.holo_w_b, WidgetData.open(context, "#/ajout", 2))
             row.removeAllViews(R.id.holo_w_b_cards)
             val cards = b.optJSONArray("cards")
@@ -326,8 +333,11 @@ class HoloWidgetDash : HoloWidgetBase() {
         return v
     }
 
-    /** « 4,7 % » ou « 0,35 % » sous une carte. */
-    private fun chance(p: Double): String = String.format(WidgetData.fr, if (p * 100 >= 1) "%.1f %%" else "%.2f %%", p * 100)
+    /** Pourcentage à deux décimales (« 2,23 % »), demandé par Nicolas pour les chances par pack. */
+    private fun pct2(p: Double): String = String.format(WidgetData.fr, "%.2f %%", p * 100)
+
+    /** Chance de tirer une carte, sous sa miniature : deux décimales. */
+    private fun chance(p: Double): String = pct2(p)
 
     private fun parseColor(hex: String): Int = try { android.graphics.Color.parseColor(hex) } catch (_: Exception) { 0xFFA794FF.toInt() }
 
