@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Une ligne de rareté de la jauge « Chance » : symbole, barre tirées / attendues (image), « tirées / attendues ». -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="20dp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <TextView
+        android:id="@+id/holo_w_l_label"
+        android:layout_width="48dp"
+        android:layout_height="wrap_content"
+        android:maxLines="1"
+        android:textColor="@color/holo_widget_text"
+        android:textSize="12sp" />
+
+    <ImageView
+        android:id="@+id/holo_w_l_bar"
+        android:layout_width="0dp"
+        android:layout_height="8dp"
+        android:layout_weight="1"
+        android:contentDescription="@null"
+        android:scaleType="fitXY" />
+
+    <TextView
+        android:id="@+id/holo_w_l_val"
+        android:layout_width="72dp"
+        android:layout_height="wrap_content"
+        android:gravity="end"
+        android:maxLines="1"
+        android:textColor="@color/holo_widget_muted"
+        android:textSize="12sp" />
+</LinearLayout>

@@ -56,9 +56,9 @@ object WidgetData {
         if (arr != null) for (i in 0 until arr.length()) {
             val b = arr.optJSONObject(i) ?: continue
             for (k in listOf("image", "emblem")) b.optString(k).takeIf { it.isNotEmpty() }?.let { urls.add(it) }
+            val cards = b.optJSONArray("cards")
+            if (cards != null) for (j in 0 until cards.length()) cards.optJSONObject(j)?.optString("img")?.takeIf { it.isNotEmpty() }?.let { urls.add(it) }
         }
-        val sets = json.optJSONObject("dash")?.optJSONArray("sets")
-        if (sets != null) for (i in 0 until sets.length()) sets.optJSONObject(i)?.optString("logo")?.takeIf { it.isNotEmpty() }?.let { urls.add(it) }
         io.execute { syncImages(app, urls) }
     }
 
@@ -106,7 +106,8 @@ object WidgetData {
                     conn.disconnect()
                 }
                 val raw = decoded ?: throw IllegalStateException("image illisible")
-                // Packs en 200 px de haut ; logos et emblèmes, petits sur le widget, en 72 px (mémoire des widgets limitée).
+                // Packs en 200 px de haut ; emblèmes et miniatures de cartes, petits sur le widget, en 72 px
+                // (mémoire et taille de transaction des widgets limitées).
                 val maxH = if (url.contains("/packs/")) PACK_MAX_H else SMALL_MAX_H
                 val h = minOf(maxH, raw.height)
                 val w = maxOf(1, raw.width * h / raw.height)
@@ -144,8 +145,10 @@ object WidgetData {
 
     fun pct(p: Double): String = String.format(fr, "%.1f %%", p * 100)
 
-    fun setPack(context: Context, v: RemoteViews, viewId: Int, url: String?) {
-        val bmp = packBitmap(context, url)
+    /** `maxH` : hauteur maximale en px (0 = image telle quelle), pour alléger les grands widgets. */
+    fun setPack(context: Context, v: RemoteViews, viewId: Int, url: String?, maxH: Int = 0) {
+        val raw = packBitmap(context, url)
+        val bmp = if (raw != null && maxH > 0 && raw.height > maxH) Bitmap.createScaledBitmap(raw, maxOf(1, raw.width * maxH / raw.height), maxH, true) else raw
         if (bmp != null) v.setImageViewBitmap(viewId, bmp) else v.setImageViewResource(viewId, R.drawable.holo_widget_pack)
     }
 }

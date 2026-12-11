@@ -3,9 +3,10 @@
  * à ouvrir en premier, calculés exactement comme l'accueil (`collectionTotals`, tri par `legacyNew`).
  * Pur : le natif ne fait qu'afficher ce que l'appli lui envoie.
  */
-import { analyzeBooster, collectionTotals, completionBySet, shareOffers, tradeOffers, type OwnedMap } from '../calc'
+import { RARITY_LABEL, analyzeBooster, collectionTotals, packHitProbability, shareOffers, tradeOffers, type OwnedMap } from '../calc'
+import { isFullPack, luckSummary, luckVerdict, onlyPacks, periodStart, scopeEvents } from '../stats'
 import type { GameEvent } from '../events/parse'
-import type { Booster, Card, CardSet, PackSlotRates, Wishlist } from '../types'
+import type { Booster, Card, HistoryEvent, PackSlotRates, Rarity, Wishlist } from '../types'
 
 export interface WidgetBooster {
   id: string
@@ -19,10 +20,18 @@ export interface WidgetBooster {
   image: string
   /** emblème du booster (URL absolue) ; absent des résumés plus anciens */
   emblem?: string
+  /** cartes manquantes du booster, la plus probable d'abord (au plus `MAX_BOOSTER_CARDS`) */
+  cards?: WidgetCard[]
 }
 
-/** Une extension du grand widget « Tableau de bord ». */
-export interface WidgetSet { id: string; pct: number; owned: number; total: number; logo: string }
+/** Une carte manquante sous un booster du grand widget : image et chance de la tirer dans un pack. */
+export interface WidgetCard { id: string; img: string; p: number }
+
+/** Une ligne de rareté de la jauge « Chance » (comme l'écran Statistiques). */
+export interface WidgetLuckRow { label: string; color: string; actual: number; expected: number }
+
+/** Chance des 30 derniers jours, toutes extensions (même calcul que Statistiques › Activité). */
+export interface WidgetLuck { packs: number; percentile: number; verdict: string; rows: WidgetLuckRow[] }
 
 /** Un évènement du grand widget ; le natif choisit au moment d'afficher celui qui finit le plus tôt. */
 export interface WidgetEvent { name: string; start: string; end: string; missing: number }
@@ -33,8 +42,8 @@ export interface WidgetDashboard {
   share: number
   /** cartes souhaitées pas encore possédées */
   wish: number
-  /** extensions les plus récentes d'abord (hors promos), au plus `MAX_WIDGET_SETS` */
-  sets: WidgetSet[]
+  /** chance des 30 derniers jours ; absente s'il n'y a aucun pack complet */
+  luck?: WidgetLuck
   /** évènements pas encore finis, celui qui finit le plus tôt d'abord, au plus `MAX_WIDGET_EVENTS` */
   events: WidgetEvent[]
 }
@@ -59,6 +68,7 @@ export function widgetSummary(
   owned: OwnedMap,
   imageUrl: (boosterId: string) => string,
   emblem?: (boosterId: string) => string,
+  cardImage?: (c: Card) => string,
 ): WidgetSummary {
   const t = collectionTotals(cards, owned)
   const ranked = boosters
@@ -79,36 +89,69 @@ export function widgetSummary(
       missing: a.total - a.owned,
       image: imageUrl(b.id),
       ...(emblem ? { emblem: emblem(b.id) } : {}),
+      ...(cardImage ? { cards: missingByChance(b.id, cards, rates, owned, cardImage) } : {}),
     })),
   }
 }
 
-export const MAX_WIDGET_SETS = 12
 export const MAX_WIDGET_EVENTS = 4
+export const MAX_BOOSTER_CARDS = 8
+export const LUCK_DAYS = '30'
 
-/** Extensions promo et spéciales (P-A, SP1…) : pas de barre de progression. */
-const isPromoSet = (id: string) => /^(P-|SP)/.test(id)
+/** Couleurs des raretés (thème sombre de l'appli, `--rar-*` de styles.css). */
+const RARITY_COLOR: Record<Rarity, string> = {
+  D1: '#8397ad', D2: '#5f93c4', D3: '#4a95d6', D4: '#2f7fd0', E1: '#f2cc5a', E2: '#f2b536', E3: '#ef7a35',
+  S1: '#c4a2e8', S2: '#a76ee0', C1: '#f06a96', P: '#8b93a5',
+}
+
+/** Cartes manquantes d'un booster triées par chance de les tirer dans un pack, la plus probable d'abord. */
+export function missingByChance(
+  boosterId: string, allCards: Card[], rates: PackSlotRates[], owned: OwnedMap, img: (c: Card) => string,
+  max = MAX_BOOSTER_CARDS,
+): WidgetCard[] {
+  const inBooster = allCards.filter((c) => c.boosterIds.includes(boosterId))
+  const r = rates.filter((x) => x.boosterId === boosterId)
+  return inBooster
+    .filter((c) => (owned.get(c.id) ?? 0) === 0)
+    .map((c) => ({ c, p: packHitProbability(r, inBooster, (x) => x.id === c.id) }))
+    .filter((x) => x.p > 0)
+    .sort((a, b) => b.p - a.p || a.c.id.localeCompare(b.c.id))
+    .slice(0, max)
+    .map(({ c, p }) => ({ id: c.id, img: img(c), p }))
+}
+
+/** Chance sur les 30 derniers jours, toutes extensions : packs complets du journal (`isFullPack`), comme Statistiques. */
+export function widgetLuck(
+  history: HistoryEvent[], cardById: Map<string, Card>, boosterSet: (boosterId: string) => string,
+  rates: PackSlotRates[], today: string,
+): WidgetLuck | undefined {
+  const evs = scopeEvents(history, { from: periodStart(LUCK_DAYS, today), setId: null }, { cardById, boosterSet })
+  const l = luckSummary(onlyPacks(evs).filter(isFullPack), cardById, rates)
+  if (!l.packs) return undefined
+  return {
+    packs: l.packs,
+    percentile: l.percentile,
+    verdict: luckVerdict(l.percentile),
+    rows: l.rows.filter((r) => r.expected > 0 || r.actual > 0).map((r) => ({
+      label: RARITY_LABEL[r.rarity], color: RARITY_COLOR[r.rarity], actual: r.actual, expected: r.expected,
+    })),
+  }
+}
 
 export function widgetDashboard(
-  sets: CardSet[],
   cards: Card[],
   owned: OwnedMap,
   wishlist: Wishlist[],
   events: GameEvent[],
   now: number,
-  logo: (setId: string) => string,
   label: (e: GameEvent) => string,
+  luck?: WidgetLuck,
 ): WidgetDashboard {
-  const bySet = completionBySet(cards, owned)
   return {
     trade: tradeOffers(cards, owned).length,
     share: shareOffers(cards, owned).length,
     wish: wishlist.filter((w) => (owned.get(w.cardId) ?? 0) === 0).length,
-    sets: [...sets]
-      .filter((s) => bySet[s.id]?.total && !isPromoSet(s.id))
-      .sort((a, b) => b.order - a.order)
-      .slice(0, MAX_WIDGET_SETS)
-      .map((s) => ({ id: s.id, pct: bySet[s.id].pct, owned: bySet[s.id].owned, total: bySet[s.id].total, logo: logo(s.id) })),
+    ...(luck ? { luck } : {}),
     events: events
       .filter((e) => e.type !== 'expansion' && Date.parse(e.end) > now)
       .sort((a, b) => a.end.localeCompare(b.end))
@@ -124,10 +167,10 @@ export function widgetDashboard(
 export function widgetKey(s: WidgetSummary): string {
   return JSON.stringify({
     p: Math.round(s.pct * 1000), o: s.owned, t: s.total, p2: Math.round(s.pct2 * 100),
-    b: s.boosters.map((b) => [b.id, Math.round(b.pNew * 1000), b.missing]),
+    b: s.boosters.map((b) => [b.id, Math.round(b.pNew * 1000), b.missing, b.cards?.map((c) => c.id)]),
     d: s.dash && {
       ...s.dash,
-      sets: s.dash.sets.map((x) => [x.id, x.owned, x.total]),
+      luck: s.dash.luck && [Math.round(s.dash.luck.percentile), s.dash.luck.rows.map((r) => [r.actual, Math.round(r.expected * 10)])],
     },
   })
 }

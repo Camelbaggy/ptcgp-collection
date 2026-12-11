@@ -18,10 +18,10 @@
     <string name="holo_widget_empty_short">Ouvre Holothèque</string>
     <string name="holo_widget_empty">Ouvre Holothèque pour afficher ta collection</string>
     <string name="holo_widget_label_dash">Holothèque : tableau de bord</string>
-    <string name="holo_widget_description_dash">Pleine page : collection, extensions, boosters à ouvrir, échanges et évènement</string>
+    <string name="holo_widget_description_dash">Pleine page : collection, boosters à ouvrir et leurs cartes manquantes, échanges, chance et évènement</string>
     <string name="holo_widget_trade">échangeables</string>
     <string name="holo_widget_share">partageables</string>
     <string name="holo_widget_wish">souhaits</string>
-    <string name="holo_widget_sets">EXTENSIONS</string>
+    <string name="holo_widget_luck">CHANCE · 30 JOURS</string>
     <string name="holo_widget_event">ÉVÈNEMENT</string>
 </resources>
