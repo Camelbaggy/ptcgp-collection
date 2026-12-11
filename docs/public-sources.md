@@ -52,7 +52,7 @@ Taux d'obtention : `dist/pullRates.json` du même dépôt (vérifié le 2026-11-
 ## Mise à jour automatique des extensions
 
 - `node scripts/update-sets.mjs [--dry-run] [--no-tcgdex] [--summary f.md]` compare la base communautaire à `public/data/*.json` (nouvelles extensions + boosters + cartes + réimpressions + slug Pokekalos `slugify(nom FR)`) ; idempotent, code de sortie 0 même sans changement. Logique pure : `src/lib/importers/updateSets.ts` (testée).
-- `.github/workflows/update-sets.yml` : chaque jour 06:00 UTC (et à la demande), ouvre une PR `auto/new-sets-<date>` si `public/data` change. Réglage requis : *Settings → Actions → General → Allow GitHub Actions to create and approve pull requests*. La fusion (par un humain) déclenche `deploy.yml`.
+- `.github/workflows/update-sets.yml` : chaque jour à 5h15 heure de Paris, toutes les heures dans les 3 jours suivant une date de `releases.json` (et à la demande), ouvre une PR `auto/new-sets-<date>` si `public/data` change. Réglage requis : *Settings → Actions → General → Allow GitHub Actions to create and approve pull requests*. La fusion (par un humain) déclenche `deploy.yml`.
 - Noms FR : TCGdex (joignable depuis Actions seulement) ; sinon anglais conservé, traduit au passage suivant.
 - Côté app : un changement des JSON recharge les tables de référence ; les taux saisis par l'utilisateur (lignes horodatées) l'emportent sur les taux livrés ; une annonce « Nouvelle extension disponible » mène à `/extension/<id>/taux`.
 

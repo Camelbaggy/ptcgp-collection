@@ -1,4 +1,4 @@
-// Decides whether the update-sets (every 3 h) workflow must do its job (used by scripts/release-window.mjs).
+// Decides whether the update-sets (hourly) workflow must do its job (used by scripts/release-window.mjs).
 
 export interface ReleaseDate { date: string }
 
@@ -13,6 +13,13 @@ export function inReleaseWindow(releases: ReleaseDate[], now: Date): boolean {
   })
 }
 
-/** Daily run (06:xx UTC: the 06:15 cron may be delayed), manual dispatch, or release window. */
+/** Hour (0-23) in Paris time, summer time included. */
+export const parisHour = (now: Date): number =>
+  Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Paris', hour: '2-digit', hourCycle: 'h23' }).format(now))
+
+/** Hour of the daily run, Paris time (Nicolas, 2026-12-11: 5h15). */
+export const DAILY_PARIS_HOUR = 5
+
+/** Daily run (5:xx Paris time: the :15 cron may be delayed), manual dispatch, or release window (every hour). */
 export const shouldRun = (releases: ReleaseDate[], now: Date, always = false): boolean =>
-  always || now.getUTCHours() === 6 || inReleaseWindow(releases, now)
+  always || parisHour(now) === DAILY_PARIS_HOUR || inReleaseWindow(releases, now)
