@@ -2,6 +2,7 @@
 <!-- Une carte manquante sous un booster du grand widget : miniature (ou numéro tant que l'image n'est pas téléchargée)
      et chance de la tirer dans un pack. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/holo_w_c"
     android:layout_width="42dp"
     android:layout_height="wrap_content"
     android:gravity="center_horizontal"

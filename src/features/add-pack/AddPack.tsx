@@ -1,9 +1,11 @@
-import { Suspense, lazy, useEffect } from 'react'
+import { Suspense, lazy, useEffect, useMemo } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { EmptyState, PageHeader } from '../../components/PageHeader'
 import { SegTabs } from '../../components/PageKit'
 import { isNative } from '../../lib/native/holoNative'
 import { usePersisted, useSets } from '../../lib/useData'
+import { prefSet } from '../../lib/storage'
+import { setIdOf } from '../../lib/setId'
 import WonderPick from './WonderPick'
 const BulkUpdate = lazy(() => import('./BulkUpdate'))
 import { CATS, METHOD_LABEL, fromOnglet, methodsFor, pickMethod, type AddCat, type AddMethod } from './methods'
@@ -44,7 +46,14 @@ export default function AddPack() {
   const [subs, setSubs] = usePersisted<Partial<Record<AddCat, AddMethod>>>('add.method', {})
   const [grid, setGrid] = usePersisted('add.grid', false)
   const [params] = useSearchParams()
-  const onglet = params.has('pz') || params.has('pzz') ? 'pz' : params.get('onglet')
+  // `?booster=<id>` (widget Android « À ouvrir en premier ») : ce booster est choisi avant que la saisie ne lise ses préférences.
+  const wantBooster = params.get('booster')
+  useMemo(() => {
+    if (!wantBooster) return
+    prefSet('add.setId', setIdOf(wantBooster))
+    prefSet('add.boosterId', wantBooster)
+  }, [wantBooster])
+  const onglet = params.has('pz') || params.has('pzz') ? 'pz' : wantBooster ? 'booster' : params.get('onglet')
   useEffect(() => {
     const to = fromOnglet(onglet)
     if (!to) return
@@ -78,7 +87,7 @@ export default function AddPack() {
             }))} />
         )}
       </div>
-      <div style={{ display: 'contents' }} data-content-start=""><Suspense fallback={<div className="card" aria-busy="true" style={{ minHeight: 120 }} />}><Content cat={curCat} method={method} /></Suspense></div>
+      <div style={{ display: 'contents' }} data-content-start=""><Suspense fallback={<div className="card" aria-busy="true" style={{ minHeight: 120 }} />}><Content key={wantBooster ?? ''} cat={curCat} method={method} /></Suspense></div>
     </div>
   )
 }

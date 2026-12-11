@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { EmptyState, PageHeader } from '../../components/PageHeader'
 import { Icon } from '../../components/Icon'
 import { SetLogo } from '../../components/Brand'
@@ -42,6 +43,16 @@ export default function Collection() {
   const [filtersOpen, setFiltersOpen] = useState(false)
   const [searching, setSearching] = useState(false)
   const [manual, setManual] = useState<{ key: string; map: Record<string, boolean> }>({ key: '', map: {} })
+  // `?carte=<id>` (widget Android) : ouvre la fiche de cette carte, sur son extension.
+  const [params, setParams] = useSearchParams()
+  const wantCard = params.get('carte')
+  const deepCard = wantCard ? cards.find((x) => x.id === wantCard) : undefined
+  const deepSet = deepCard?.setId
+  useEffect(() => { if (deepSet) setSetId(deepSet) }, [deepSet, setSetId])
+  const closeCard = () => {
+    setOpen(null)
+    if (wantCard) setParams((p) => { const n = new URLSearchParams(p); n.delete('carte'); return n }, { replace: true })
+  }
 
   // Cartes que les règles d'échange de l'accueil proposent (même calcul que « Échangeables »).
   const tradeIds = useMemo(() => new Set(tradeOffers(cards, owned).map((o) => o.card.id)), [cards, owned])
@@ -87,7 +98,7 @@ export default function Collection() {
   const toggle = (id: string) => setManual({ key, map: { ...overrides, [id]: !isOpen(id) } })
 
   const total = useMemo(() => groups.reduce((a, g) => ({ owned: a.owned + g.owned, total: a.total + g.total }), { owned: 0, total: 0 }), [groups])
-  const live = open ? cards.find((c) => c.id === open.id) ?? open : null
+  const live = open ? cards.find((c) => c.id === open.id) ?? open : deepCard ?? null
 
   const filterCount = rarities.length + (status === 'owned' || status === 'trade' ? 1 : 0)
   const curSet = sets.find((s) => s.id === setId)
@@ -177,7 +188,7 @@ export default function Collection() {
           </>)}
         </section>
       ))}
-      {live && <CardDetail card={live} qty={owned.get(live.id) ?? 0} onClose={() => setOpen(null)} />}
+      {live && <CardDetail card={live} qty={owned.get(live.id) ?? 0} onClose={closeCard} />}
     </div>
   )
 }
