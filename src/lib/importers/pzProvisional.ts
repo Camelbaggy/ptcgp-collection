@@ -39,16 +39,18 @@ export function provisionalFromPz(pages: PzCollectionPage[], sets: CardSet[], kn
       const id = `${setId}-${r.number}`
       if (promoOnly && knownById.has(id)) continue
       const prev = knownById.get(id)
+      // images françaises livrées (Pokékalos, `localImages`) : on ne remet pas celles de Pokémon-Zone
+      const pzImage = cur?.localImages ? undefined : r.image
       // carte provisoire déjà connue (noms français de `provisional.json`) : on n'y ajoute que l'image et l'entité
       if (prev) {
-        const img = r.image ? PZ_CARD_IMAGE(r.image) : prev.image
+        const img = pzImage ? PZ_CARD_IMAGE(pzImage) : prev.image
         cards.set(id, { ...prev, ...(img ? { image: img } : {}), ...(prev.entityId === undefined && r.entityId !== undefined ? { entityId: r.entityId, entityKind: r.entityKind } : {}) })
         continue
       }
       cards.set(id, {
         id, setId, number: r.number, name: r.nameEn || `N° ${r.number}`, nameEn: r.nameEn || undefined,
         rarity: r.rarity ?? (promoOnly ? 'P' : 'D1'), boosterIds: [],
-        ...(r.image ? { image: PZ_CARD_IMAGE(r.image) } : {}),
+        ...(pzImage ? { image: PZ_CARD_IMAGE(pzImage) } : {}),
         ...(r.entityId !== undefined ? { entityId: r.entityId, entityKind: r.entityKind } : {}),
       })
     }
@@ -60,7 +62,7 @@ export function provisionalFromPz(pages: PzCollectionPage[], sets: CardSet[], kn
 
 /** `public/data/provisional.json` : extension sortie, absente de la base communautaire, recopiée de Poképédia. */
 export interface ProvisionalData {
-  sets: { id: string; name: string; nameEn?: string; releaseDate?: string }[]
+  sets: { id: string; name: string; nameEn?: string; releaseDate?: string; localImages?: boolean }[]
   cards: { id: string; number: number; name: string; rarity: Card['rarity']; type?: string }[]
 }
 
@@ -79,13 +81,17 @@ export function provisionalRows(data: ProvisionalData, sets: CardSet[], cards: r
     const cur = byId.get(ps.id)
     if (cur && !cur.provisional) continue
     const next: CardSet = { ...(cur ?? { order: order++ }), id: ps.id, name: ps.name, nameEn: ps.nameEn, releaseDate: ps.releaseDate ?? cur?.releaseDate, provisional: true }
-    if (!cur || cur.name !== next.name || cur.nameEn !== next.nameEn || cur.releaseDate !== next.releaseDate) outSets.push(next)
+    if (ps.localImages) next.localImages = true
+    else delete next.localImages
+    if (!cur || cur.name !== next.name || cur.nameEn !== next.nameEn || cur.releaseDate !== next.releaseDate || cur.localImages !== next.localImages) outSets.push(next)
     for (const pc of data.cards ?? []) {
       if (!pc.id.startsWith(ps.id + '-')) continue
       const prev = cardById.get(pc.id)
       const c: Card = { ...(prev ?? { boosterIds: [] }), id: pc.id, setId: ps.id, number: pc.number, name: pc.name, rarity: pc.rarity, ...(pc.type ? { type: pc.type } : {}), nameEn: prev?.nameEn }
       if (c.nameEn === undefined) delete c.nameEn
-      if (!prev || prev.name !== c.name || prev.rarity !== c.rarity || prev.type !== c.type) outCards.push(c)
+      // images françaises livrées : l'image de Pokémon-Zone (URL) est retirée, `cardImageUrl` prend la nôtre
+      if (ps.localImages && c.image) delete c.image
+      if (!prev || prev.name !== c.name || prev.rarity !== c.rarity || prev.type !== c.type || prev.image !== c.image) outCards.push(c)
     }
   }
   return { sets: outSets, cards: outCards }

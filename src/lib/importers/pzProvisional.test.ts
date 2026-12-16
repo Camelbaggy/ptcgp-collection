@@ -49,6 +49,16 @@ describe('provisionalRows', () => {
     expect(r2.cards[0]).toMatchObject({ name: 'Mystherbe', nameEn: 'Oddish', image: 'https://x/a.webp', entityId: 5 })
     expect(provisionalRows(data, [...sets, { ...r.sets[0] }], r2.cards)).toEqual({ sets: [], cards: [] })
   })
+  it('images françaises livrées : retire l\'image Pokémon-Zone et ne la remet pas à l\'import', () => {
+    const local = { ...data, sets: [{ ...data.sets[0], localImages: true }] }
+    const fromPz = { id: 'C2-1', setId: 'C2', number: 1, name: 'Mystherbe', rarity: 'D1' as const, type: 'Plante', boosterIds: [], image: 'https://x/a.webp' }
+    const prov: CardSet = { id: 'C2', name: "Légende des Océans d'Argent", nameEn: 'Legend of the Silver Ocean', releaseDate: '2026-12-16', order: 32, provisional: true }
+    const r = provisionalRows(local, [...sets, prov], [fromPz])
+    expect(r.sets[0].localImages).toBe(true)
+    expect(r.cards[0].image).toBeUndefined()
+    const pg = { setSlug: 'c2', hasMore: false, rows: [{ slug: 'c2', number: 1, count: 1, nameEn: 'Oddish', image: 'CardPreviews/x.webp' }] }
+    expect(provisionalFromPz([pg], [...sets, r.sets[0]], r.cards).cards[0].image).toBeUndefined()
+  })
   it('rien quand l\'extension est livrée', () => {
     expect(provisionalRows(data, [...sets, { id: 'C2', name: 'Vraie', order: 32 }], [])).toEqual({ sets: [], cards: [] })
   })
