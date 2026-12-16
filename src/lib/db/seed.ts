@@ -1,4 +1,5 @@
 import type { Booster, Card, CardSet, HistoryEvent, OwnedCard, PackSlotRates, Wishlist } from '../types'
+import { provisionalRows, type ProvisionalData } from '../importers/pzProvisional'
 import { stamp } from '../sync/device'
 import { BASE, db } from './schema'
 
@@ -99,7 +100,28 @@ export async function planReseed(bundle: Pick<DataBundle, 'sets' | 'boosters' | 
  * l'utilisateur, absentes des données livrées, sont conservées).
  * Tables utilisateur remplies seulement si vides.
  */
+/** Extensions sorties mais pas encore livrées (`data/provisional.json`) ; jamais bloquant. */
+export async function syncProvisional(): Promise<void> {
+  try {
+    const t = await fetchText('provisional')
+    if (!t) return
+    const data = JSON.parse(t) as ProvisionalData
+    const rows = provisionalRows(data, await db.sets.toArray(), await db.cards.where('setId').anyOf((data.sets ?? []).map((s) => s.id)).toArray())
+    if (!rows.sets.length && !rows.cards.length) return
+    await db.transaction('rw', db.sets, db.cards, async () => {
+      if (rows.sets.length) await db.sets.bulkPut(rows.sets)
+      if (rows.cards.length) await db.cards.bulkPut(rows.cards)
+    })
+  } catch { /* données provisoires facultatives */ }
+}
+
 export async function seedIfNeeded(): Promise<void> {
+  // version identique : rien à relire, extensions provisoires comprises (elles comptent dans la version)
+  if (await seedReference()) await syncProvisional()
+}
+
+/** Vrai quand les données de référence ont été relues (nouvelle version). */
+async function seedReference(): Promise<boolean> {
   const remoteVersion = await fetchDataVersion()
   const cur = await db.meta.get('dataVersion')
   const hasCards = (await db.cards.count()) > 0
@@ -110,17 +132,17 @@ export async function seedIfNeeded(): Promise<void> {
   }
   // Version identique et cartes présentes : pas besoin de relire les gros fichiers de référence.
   const refUpToDate = hasCards && remoteVersion !== null && cur?.value === remoteVersion
-  if (refUpToDate && !emptyUser.owned && !emptyUser.wishlist && !emptyUser.history) return
+  if (refUpToDate && !emptyUser.owned && !emptyUser.wishlist && !emptyUser.history) return false
 
   const bundle = await loadBundle(remoteVersion, !refUpToDate)
   if (!bundle) {
     // Fichiers injoignables : on garde les données en place et on réessaiera au prochain démarrage.
-    if (hasCards) return
+    if (hasCards) return false
     throw new Error('Impossible de charger les données de référence. Vérifie ta connexion puis réessaie.')
   }
   const needRef = !refUpToDate && cur?.value !== bundle.version
   const prevShipped = ((await db.meta.get('shippedSetIds'))?.value as string[] | undefined) ?? []
-  if (!needRef && !emptyUser.owned && !emptyUser.wishlist && !emptyUser.history) return
+  if (!needRef && !emptyUser.owned && !emptyUser.wishlist && !emptyUser.history) return false
 
   await db.transaction('rw', [db.sets, db.boosters, db.cards, db.rates, db.owned, db.wishlist, db.history, db.meta], async () => {
     if (needRef) {
@@ -148,5 +170,6 @@ export async function seedIfNeeded(): Promise<void> {
     if (emptyUser.wishlist && bundle.wishlist?.length) await db.wishlist.bulkPut(bundle.wishlist.map(sd))
     if (emptyUser.history && bundle.history?.length) await db.history.bulkPut(bundle.history.map(sd))
   })
+  return needRef
 }
 

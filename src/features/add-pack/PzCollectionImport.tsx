@@ -111,17 +111,18 @@ export default function PzCollectionImport({ scope = 'mass' }: { scope?: 'set' |
             } catch { errs.push(`${it.name} : ${KIND_LABEL[k]} illisibles`) }
           }
           // extension pas encore livrée (jour de sortie) : extension provisoire, remplacée à l'arrivée des données
-          const prov = provisionalFromPz(pages, curSets, new Set(known.map((c) => c.id)))
+          const prov = provisionalFromPz(pages, curSets, known)
           if (prov.cards.length) {
             await db.transaction('rw', db.sets, db.cards, async () => {
               await db.sets.bulkPut(prov.sets)
               await db.cards.bulkPut(prov.cards)
             })
+            const fresh = prov.sets.filter((x) => !curSets.some((c) => c.id === x.id))
             const newIds = new Set(prov.cards.map((c) => c.id))
             known = [...known.filter((c) => !newIds.has(c.id)), ...prov.cards]
             curSets = [...curSets.filter((x) => !prov.sets.some((p) => p.id === x.id)), ...prov.sets]
             setIds = curSets.map((x) => x.id)
-            for (const x of prov.sets) if (!made.some((m) => m.id === x.id)) made.push(x)
+            for (const x of fresh) if (!made.some((m) => m.id === x.id)) made.push(x)
             promos += prov.cards.filter((c) => !prov.sets.some((x) => x.id === c.setId)).length
           }
           if (!pages.length && !Object.keys(html).length) { errs.push(`${it.name} : rien de reconnu. Utilise une page de ton profil Pokémon-Zone (extension, accueil, stats, collections à thème ou souhaits).`); continue }

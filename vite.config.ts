@@ -38,6 +38,8 @@ export default defineConfig({
       generateBundle() {
         const h = createHash('sha1')
         for (const n of ['sets', 'boosters', 'cards', 'rates']) h.update(readFileSync(new URL(`./public/data/${n}.json`, import.meta.url)))
+        // extensions provisoires (facultatif) : relues seulement quand ce fichier change aussi
+        try { h.update(readFileSync(new URL('./public/data/provisional.json', import.meta.url))) } catch { /* absent */ }
         this.emitFile({ type: 'asset', fileName: 'data/version.json', source: JSON.stringify({ version: h.digest('hex').slice(0, 16) }) })
       },
     },
