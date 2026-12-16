@@ -14,6 +14,12 @@ const args = process.argv.slice(2)
 const i = args.indexOf('--cards-dir')
 const pub = resolve(root, i >= 0 ? args[i + 1] : 'public')
 const cards = JSON.parse(await readFile(resolve(root, 'public/data/cards.json'), 'utf8'))
+// extensions provisoires (sorties, pas encore livrées) : leurs images sont téléchargées au déploiement
+try {
+  const prov = JSON.parse(await readFile(resolve(root, 'public/data/provisional.json'), 'utf8'))
+  const have = new Set(cards.map((c) => c.id))
+  for (const c of prov.cards ?? []) if (!have.has(c.id)) cards.push({ ...c, setId: c.setId ?? c.id.replace(/-[^-]+$/, '') })
+} catch { /* pas de données provisoires */ }
 const out = {}
 let n = 0, missing = 0
 for (const c of cards) {

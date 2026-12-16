@@ -106,11 +106,14 @@ export async function syncProvisional(): Promise<void> {
     const t = await fetchText('provisional')
     if (!t) return
     const data = JSON.parse(t) as ProvisionalData
-    const rows = provisionalRows(data, await db.sets.toArray(), await db.cards.where('setId').anyOf((data.sets ?? []).map((s) => s.id)).toArray())
-    if (!rows.sets.length && !rows.cards.length) return
-    await db.transaction('rw', db.sets, db.cards, async () => {
+    const rows = provisionalRows(data, await db.sets.toArray(), await db.cards.where('setId').anyOf((data.sets ?? []).map((s) => s.id)).toArray(),
+      { boosters: await db.boosters.toArray(), rates: await db.rates.toArray() })
+    if (!rows.sets.length && !rows.cards.length && !rows.boosters.length && !rows.rates.length) return
+    await db.transaction('rw', [db.sets, db.cards, db.boosters, db.rates], async () => {
       if (rows.sets.length) await db.sets.bulkPut(rows.sets)
       if (rows.cards.length) await db.cards.bulkPut(rows.cards)
+      if (rows.boosters.length) await db.boosters.bulkPut(rows.boosters)
+      if (rows.rates.length) await db.rates.bulkPut(rows.rates)
     })
   } catch { /* données provisoires facultatives */ }
 }

@@ -1,4 +1,4 @@
-import type { Card, CardSet } from '../types'
+import type { Booster, Card, CardSet, PackSlotRates } from '../types'
 import { setIdFromSlug } from '../events/pokemonZone'
 import type { PzCollectionPage } from './pzCollection'
 
@@ -62,7 +62,9 @@ export function provisionalFromPz(pages: PzCollectionPage[], sets: CardSet[], kn
 
 /** `public/data/provisional.json` : extension sortie, absente de la base communautaire, recopiée de Poképédia. */
 export interface ProvisionalData {
-  sets: { id: string; name: string; nameEn?: string; releaseDate?: string; localImages?: boolean }[]
+  sets: { id: string; name: string; nameEn?: string; releaseDate?: string; localImages?: boolean
+    /** booster provisoire (même id que les données livrées, ex. `C2-Unique`), taux copiés de `ratesFrom` (« estimés ») */
+    booster?: { id: string; name: string; ratesFrom?: string } }[]
   cards: { id: string; number: number; name: string; rarity: Card['rarity']; type?: string }[]
 }
 
@@ -71,7 +73,12 @@ export interface ProvisionalData {
  * français, rareté et type ; l'image et l'entité lues sur Pokémon-Zone sont gardées. Rien pour une
  * extension livrée (ses vraies données l'emportent). Seulement ce qui change.
  */
-export function provisionalRows(data: ProvisionalData, sets: CardSet[], cards: readonly Card[]): { sets: CardSet[]; cards: Card[] } {
+export function provisionalRows(
+  data: ProvisionalData, sets: CardSet[], cards: readonly Card[],
+  ref: { boosters?: readonly Booster[]; rates?: readonly PackSlotRates[] } = {},
+): { sets: CardSet[]; cards: Card[]; boosters: Booster[]; rates: PackSlotRates[] } {
+  const outBoosters: Booster[] = []
+  const outRates: PackSlotRates[] = []
   const byId = new Map(sets.map((s) => [s.id, s]))
   const cardById = new Map(cards.map((c) => [c.id, c]))
   let order = Math.max(0, ...sets.map((s) => s.order)) + 1
@@ -84,15 +91,24 @@ export function provisionalRows(data: ProvisionalData, sets: CardSet[], cards: r
     if (ps.localImages) next.localImages = true
     else delete next.localImages
     if (!cur || cur.name !== next.name || cur.nameEn !== next.nameEn || cur.releaseDate !== next.releaseDate || cur.localImages !== next.localImages) outSets.push(next)
+    const pb = ps.booster
+    if (pb) {
+      const curB = ref.boosters?.find((b) => b.id === pb.id)
+      const src = (ref.rates ?? []).filter((r) => r.boosterId === pb.ratesFrom)
+      const hasRates = (ref.rates ?? []).some((r) => r.boosterId === pb.id)
+      if (!curB || curB.name !== pb.name || curB.setId !== ps.id) outBoosters.push({ id: pb.id, setId: ps.id, name: pb.name, ...(src.length ? { ratesEstimated: true } : {}) })
+      if (!hasRates) for (const r of src) outRates.push({ ...r, boosterId: pb.id, slots: r.slots.map((s) => ({ ...s, rates: { ...s.rates } })) })
+    }
+    const boosterIds = pb ? [pb.id] : undefined
     for (const pc of data.cards ?? []) {
       if (!pc.id.startsWith(ps.id + '-')) continue
       const prev = cardById.get(pc.id)
-      const c: Card = { ...(prev ?? { boosterIds: [] }), id: pc.id, setId: ps.id, number: pc.number, name: pc.name, rarity: pc.rarity, ...(pc.type ? { type: pc.type } : {}), nameEn: prev?.nameEn }
+      const c: Card = { ...(prev ?? { boosterIds: [] }), ...(boosterIds ? { boosterIds } : {}), id: pc.id, setId: ps.id, number: pc.number, name: pc.name, rarity: pc.rarity, ...(pc.type ? { type: pc.type } : {}), nameEn: prev?.nameEn }
       if (c.nameEn === undefined) delete c.nameEn
       // images françaises livrées : l'image de Pokémon-Zone (URL) est retirée, `cardImageUrl` prend la nôtre
       if (ps.localImages && c.image) delete c.image
-      if (!prev || prev.name !== c.name || prev.rarity !== c.rarity || prev.type !== c.type || prev.image !== c.image) outCards.push(c)
+      if (!prev || prev.name !== c.name || prev.rarity !== c.rarity || prev.type !== c.type || prev.image !== c.image || prev.boosterIds.join() !== c.boosterIds.join()) outCards.push(c)
     }
   }
-  return { sets: outSets, cards: outCards }
+  return { sets: outSets, cards: outCards, boosters: outBoosters, rates: outRates }
 }

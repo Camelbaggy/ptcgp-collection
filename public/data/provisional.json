@@ -5,7 +5,7 @@
    "id": "C2",
    "name": "Légende des Océans d'Argent",
    "nameEn": "Legend of the Silver Ocean",
-   "releaseDate": "2026-12-16", "localImages": true
+   "releaseDate": "2026-12-16", "localImages": true, "booster": { "id": "C2-Unique", "name": "Légende des Océans d'Argent", "ratesFrom": "B2a-Unique" }
   }
  ],
  "cards": [
