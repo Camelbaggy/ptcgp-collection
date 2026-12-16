@@ -12,6 +12,11 @@ export const NAME_FIX_BY_ID: Record<string, string> = {
   'B2-211': 'Amonita', // Omanyte, was "Amonistar"
   'B2-212': 'Amonistar', // Omastar, was "Babimanta"
   'P-A-81': 'Ultra-Necrozma', // was "Bulbizarre"
+  // promos P-C du 2026-12-16 : pas encore traduites par TCGdex (nom anglais)
+  'P-C-20': 'Feunnec', // Fennekin
+  'P-C-25': 'Wattouat', // Mareep
+  'P-C-26': 'Lainergie', // Flaaffy
+  'P-C-27': 'Pharamp', // Ampharos
 }
 
 /** Spelling variants (same Pokémon, English name given) -> official French spelling. */
