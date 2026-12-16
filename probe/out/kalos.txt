@@ -1,5 +1,4 @@
-C2-1 200 image/png 274726
-C2-3 200 image/png 272649
-C2-14 200 image/png 348877
-C2-100 200 image/png 309264
-C2-132 200 image/png 308379
+legende-des-oceans-d-argent.png 200 image/png 1381085
+legende-des-oceans-d-argent-lugia.png 404 text/html; charset=iso-8859-1 236
+booster.png 404 text/html; charset=iso-8859-1 236
+extensions/legende-des-oceans-d-argent/boosters/legende-des-oceans-d-argent.png

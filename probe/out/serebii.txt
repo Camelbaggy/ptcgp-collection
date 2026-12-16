@@ -1,0 +1,9 @@
+/movies/lugia/"
+Legend of the Silver Ocean
+Lugia ver. 2 Emblem
+/tcgpocket/emblems/lugiaver.2emblem.png" alt="Lugia ver. 2 Emblem" title="Lugia ver. 2 Emblem" loading="lazy" height="180" width="180" /
+Lugia Emblem
+/tcgpocket/emblems/lugiaemblem.png" alt="Lugia Emblem" title="Lugia Emblem" loading="lazy" height="180" width="180" /
+Legend of the Silver Ocean
+emblems/lugiaemblem.png
+emblems/lugiaver.2emblem.png
