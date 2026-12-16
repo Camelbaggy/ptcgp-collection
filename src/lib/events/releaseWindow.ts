@@ -17,9 +17,13 @@ export function inReleaseWindow(releases: ReleaseDate[], now: Date): boolean {
 export const parisHour = (now: Date): number =>
   Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Paris', hour: '2-digit', hourCycle: 'h23' }).format(now))
 
-/** Hour of the daily run, Paris time (Nicolas, 2026-12-11: 5h15). */
+/** First hour of the daily check, Paris time (Nicolas, 2026-12-11: 5h15). */
 export const DAILY_PARIS_HOUR = 5
 
-/** Daily run (5:xx Paris time: the :15 cron may be delayed), manual dispatch, or release window (every hour). */
+/**
+ * Manual dispatch, release window (every run), or any run from 5:00 Paris time to midnight. GitHub skips most
+ * hourly scheduled runs (only 1 or 2 a day fired in Dec. 2026, at random hours), so requiring exactly 5:xx meant
+ * the daily check almost never ran. The workflow skips the PR when an open one already has the same data.
+ */
 export const shouldRun = (releases: ReleaseDate[], now: Date, always = false): boolean =>
-  always || parisHour(now) === DAILY_PARIS_HOUR || inReleaseWindow(releases, now)
+  always || parisHour(now) >= DAILY_PARIS_HOUR || inReleaseWindow(releases, now)

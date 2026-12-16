@@ -5,8 +5,8 @@ name: Update sets (new expansions)
 # expansion / new cards appeared. The PR is reviewed and merged by a human, which triggers the deploy.
 on:
   schedule:
-    # Every hour at :15; the job exits at once unless it is the 5:xx Paris-time run (04:15 UTC in winter,
-    # 03:15 UTC in summer) or we are in a release window. GitHub disables scheduled workflows after 60 days
+    # Every hour at :15; the job exits at once between midnight and 5:00 Paris time, except in a release window.
+    # GitHub skips most of these runs (1 or 2 a day actually fire), hence the wide daily range. GitHub disables scheduled workflows after 60 days
     # without repository activity.
     - cron: '15 * * * *'
   workflow_dispatch:
@@ -31,7 +31,7 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Release window check (daily 5:15 Paris time, or [release, release + 3 d] hourly)
+      - name: Release window check (5:00-24:00 Paris time, or [release, release + 3 d])
         id: gate
         run: node scripts/release-window.mjs ${{ github.event_name == 'workflow_dispatch' && '--always' || '' }}
 
@@ -64,6 +64,14 @@ jobs:
             echo "Nothing new."
             exit 0
           fi
+          # Same data as an open automatic PR: nothing to add (runs can fire several times a day).
+          for open_branch in $(gh pr list --state open --json headRefName --jq '.[].headRefName | select(startswith("auto/new-sets-"))'); do
+            git fetch -q origin "$open_branch"
+            if git diff --quiet FETCH_HEAD -- public/data; then
+              echo "Already proposed in $open_branch."
+              exit 0
+            fi
+          done
           branch="auto/new-sets-$(date -u +%Y-%m-%d)"
           if git ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1; then
             branch="$branch-$(date -u +%H%M)"
