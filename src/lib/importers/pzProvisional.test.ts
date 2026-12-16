@@ -47,7 +47,17 @@ describe('provisionalRows', () => {
     const r2 = provisionalRows(data, [...sets, { ...r.sets[0] }], [fromPz])
     expect(r2.sets).toEqual([])
     expect(r2.cards[0]).toMatchObject({ name: 'Mystherbe', nameEn: 'Oddish', image: 'https://x/a.webp', entityId: 5 })
-    expect(provisionalRows(data, [...sets, { ...r.sets[0] }], r2.cards)).toEqual({ sets: [], cards: [] })
+    expect(provisionalRows(data, [...sets, { ...r.sets[0] }], r2.cards)).toEqual({ sets: [], cards: [], boosters: [], rates: [] })
+  })
+  it('booster provisoire : cartes rattachées, taux copiés et marqués estimés, une seule fois', () => {
+    const withB = { ...data, sets: [{ ...data.sets[0], booster: { id: 'C2-Unique', name: 'Légende', ratesFrom: 'B2a-Unique' } }] }
+    const rates = [{ boosterId: 'B2a-Unique', packType: 'normal', packTypeRate: 100, slots: [{ slot: 1, rates: { D1: 100 } }] }]
+    const r = provisionalRows(withB, sets, [], { boosters: [], rates })
+    expect(r.boosters).toEqual([{ id: 'C2-Unique', setId: 'C2', name: 'Légende', ratesEstimated: true }])
+    expect(r.rates).toEqual([{ ...rates[0], boosterId: 'C2-Unique' }])
+    expect(r.cards[0].boosterIds).toEqual(['C2-Unique'])
+    const again = provisionalRows(withB, [...sets, r.sets[0]], r.cards, { boosters: r.boosters, rates: [...rates, ...r.rates] })
+    expect(again).toEqual({ sets: [], cards: [], boosters: [], rates: [] })
   })
   it('images françaises livrées : retire l\'image Pokémon-Zone et ne la remet pas à l\'import', () => {
     const local = { ...data, sets: [{ ...data.sets[0], localImages: true }] }
@@ -60,7 +70,7 @@ describe('provisionalRows', () => {
     expect(provisionalFromPz([pg], [...sets, r.sets[0]], r.cards).cards[0].image).toBeUndefined()
   })
   it('rien quand l\'extension est livrée', () => {
-    expect(provisionalRows(data, [...sets, { id: 'C2', name: 'Vraie', order: 32 }], [])).toEqual({ sets: [], cards: [] })
+    expect(provisionalRows(data, [...sets, { id: 'C2', name: 'Vraie', order: 32 }], [])).toEqual({ sets: [], cards: [], boosters: [], rates: [] })
   })
   it('import Pokémon-Zone d\'une carte provisoire : garde le nom français', () => {
     const known = [{ id: 'C2-1', setId: 'C2', number: 1, name: 'Mystherbe', rarity: 'D1' as const, boosterIds: [] }]
