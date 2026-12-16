@@ -66811,5 +66811,1985 @@
   "stage": "Niveau 2",
   "entityKind": "PK",
   "entityId": 11660
+ },
+ {
+  "id": "C2-1",
+  "setId": "C2",
+  "number": 1,
+  "name": "Mystherbe",
+  "rarity": "D1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Oddish",
+  "entityKind": "PK",
+  "entityId": 23090,
+  "type": "Plante"
+ },
+ {
+  "id": "C2-2",
+  "setId": "C2",
+  "number": 2,
+  "name": "Ortide",
+  "rarity": "D1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Gloom",
+  "entityKind": "PK",
+  "entityId": 23100,
+  "type": "Plante"
+ },
+ {
+  "id": "C2-3",
+  "setId": "C2",
+  "number": 3,
+  "name": "Joliflor",
+  "rarity": "D3",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Bellossom",
+  "entityKind": "PK",
+  "entityId": 23110,
+  "type": "Plante"
+ },
+ {
+  "id": "C2-4",
+  "setId": "C2",
+  "number": 4,
+  "name": "Mimitoss",
+  "rarity": "D1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Venonat",
+  "entityKind": "PK",
+  "entityId": 23120,
+  "type": "Plante"
+ },
+ {
+  "id": "C2-5",
+  "setId": "C2",
+  "number": 5,
+  "name": "Aéromite",
+  "rarity": "D3",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Venomoth",
+  "entityKind": "PK",
+  "entityId": 23000,
+  "type": "Plante"
+ },
+ {
+  "id": "C2-6",
+  "setId": "C2",
+  "number": 6,
+  "name": "Caratroc",
+  "rarity": "D1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Shuckle",
+  "entityKind": "PK",
+  "entityId": 23130,
+  "type": "Plante"
+ },
+ {
+  "id": "C2-7",
+  "setId": "C2",
+  "number": 7,
+  "name": "Sovkipou",
+  "rarity": "D1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Wimpod",
+  "entityKind": "PK",
+  "entityId": 23140,
+  "type": "Plante"
+ },
+ {
+  "id": "C2-8",
+  "setId": "C2",
+  "number": 8,
+  "name": "Sarmuraï",
+  "rarity": "D2",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Golisopod",
+  "entityKind": "PK",
+  "entityId": 23150,
+  "type": "Plante"
+ },
+ {
+  "id": "C2-9",
+  "setId": "C2",
+  "number": 9,
+  "name": "Sinistrail",
+  "rarity": "D2",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Dhelmise",
+  "entityKind": "PK",
+  "entityId": 23160,
+  "type": "Plante"
+ },
+ {
+  "id": "C2-10",
+  "setId": "C2",
+  "number": 10,
+  "name": "Pyronille",
+  "rarity": "D1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Larvesta",
+  "entityKind": "PK",
+  "entityId": 23170,
+  "type": "Feu"
+ },
+ {
+  "id": "C2-11",
+  "setId": "C2",
+  "number": 11,
+  "name": "Pyrax",
+  "rarity": "D2",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Volcarona",
+  "entityKind": "PK",
+  "entityId": 23180,
+  "type": "Feu"
+ },
+ {
+  "id": "C2-12",
+  "setId": "C2",
+  "number": 12,
+  "name": "Feunnec",
+  "rarity": "D1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Fennekin",
+  "entityKind": "PK",
+  "entityId": 23060,
+  "type": "Feu"
+ },
+ {
+  "id": "C2-13",
+  "setId": "C2",
+  "number": 13,
+  "name": "Roussil",
+  "rarity": "D2",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Braixen",
+  "entityKind": "PK",
+  "entityId": 23190,
+  "type": "Feu"
+ },
+ {
+  "id": "C2-14",
+  "setId": "C2",
+  "number": 14,
+  "name": "Méga-Goupelin",
+  "rarity": "D4",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Mega Delphox",
+  "entityKind": "PK",
+  "entityId": 23200,
+  "type": "Feu Psy"
+ },
+ {
+  "id": "C2-15",
+  "setId": "C2",
+  "number": 15,
+  "name": "Grillepattes",
+  "rarity": "D1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Sizzlipede",
+  "entityKind": "PK",
+  "entityId": 23210,
+  "type": "Feu"
+ },
+ {
+  "id": "C2-16",
+  "setId": "C2",
+  "number": 16,
+  "name": "Scolocendre",
+  "rarity": "D1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Centiskorch",
+  "entityKind": "PK",
+  "entityId": 23220,
+  "type": "Feu"
+ },
+ {
+  "id": "C2-17",
+  "setId": "C2",
+  "number": 17,
+  "name": "Hypotrempe",
+  "rarity": "D1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Horsea",
+  "entityKind": "PK",
+  "entityId": 23230,
+  "type": "Eau"
+ },
+ {
+  "id": "C2-18",
+  "setId": "C2",
+  "number": 18,
+  "name": "Hypocéan",
+  "rarity": "D2",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Seadra",
+  "entityKind": "PK",
+  "entityId": 23240,
+  "type": "Eau"
+ },
+ {
+  "id": "C2-19",
+  "setId": "C2",
+  "number": 19,
+  "name": "Hyporoi",
+  "rarity": "D3",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Kingdra",
+  "entityKind": "PK",
+  "entityId": 23250,
+  "type": "Eau"
+ },
+ {
+  "id": "C2-20",
+  "setId": "C2",
+  "number": 20,
+  "name": "Stari",
+  "rarity": "D1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Staryu",
+  "entityKind": "PK",
+  "entityId": 23260,
+  "type": "Eau"
+ },
+ {
+  "id": "C2-21",
+  "setId": "C2",
+  "number": 21,
+  "name": "Méga-Staross",
+  "rarity": "D4",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Mega Starmie",
+  "entityKind": "PK",
+  "entityId": 23270,
+  "type": "Eau"
+ },
+ {
+  "id": "C2-22",
+  "setId": "C2",
+  "number": 22,
+  "name": "Lokhlass",
+  "rarity": "D2",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Lapras",
+  "entityKind": "PK",
+  "entityId": 23280,
+  "type": "Eau"
+ },
+ {
+  "id": "C2-23",
+  "setId": "C2",
+  "number": 23,
+  "name": "Wailmer",
+  "rarity": "D1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Wailmer",
+  "entityKind": "PK",
+  "entityId": 23290,
+  "type": "Eau"
+ },
+ {
+  "id": "C2-24",
+  "setId": "C2",
+  "number": 24,
+  "name": "Wailord",
+  "rarity": "D2",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Wailord",
+  "entityKind": "PK",
+  "entityId": 23300,
+  "type": "Eau"
+ },
+ {
+  "id": "C2-25",
+  "setId": "C2",
+  "number": 25,
+  "name": "Tiplouf",
+  "rarity": "D4",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Piplup",
+  "entityKind": "PK",
+  "entityId": 23310,
+  "type": "Eau"
+ },
+ {
+  "id": "C2-26",
+  "setId": "C2",
+  "number": 26,
+  "name": "Froussardine",
+  "rarity": "D1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Wishiwashi",
+  "entityKind": "PK",
+  "entityId": 23320,
+  "type": "Eau"
+ },
+ {
+  "id": "C2-27",
+  "setId": "C2",
+  "number": 27,
+  "name": "Vorastérie",
+  "rarity": "D1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Mareanie",
+  "entityKind": "PK",
+  "entityId": 23330,
+  "type": "Eau"
+ },
+ {
+  "id": "C2-28",
+  "setId": "C2",
+  "number": 28,
+  "name": "Prédastérie",
+  "rarity": "D1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Toxapex",
+  "entityKind": "PK",
+  "entityId": 23340,
+  "type": "Eau"
+ },
+ {
+  "id": "C2-29",
+  "setId": "C2",
+  "number": 29,
+  "name": "Pikachu",
+  "rarity": "D1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Pikachu",
+  "entityKind": "PK",
+  "entityId": 23350,
+  "type": "Électrique"
+ },
+ {
+  "id": "C2-30",
+  "setId": "C2",
+  "number": 30,
+  "name": "Raichu d'Alola",
+  "rarity": "D3",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Alolan Raichu",
+  "entityKind": "PK",
+  "entityId": 23360,
+  "type": "Électrique"
+ },
+ {
+  "id": "C2-31",
+  "setId": "C2",
+  "number": 31,
+  "name": "Loupio",
+  "rarity": "D1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Chinchou",
+  "entityKind": "PK",
+  "entityId": 23370,
+  "type": "Électrique"
+ },
+ {
+  "id": "C2-32",
+  "setId": "C2",
+  "number": 32,
+  "name": "Lanturn",
+  "rarity": "D2",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Lanturn",
+  "entityKind": "PK",
+  "entityId": 23380,
+  "type": "Électrique"
+ },
+ {
+  "id": "C2-33",
+  "setId": "C2",
+  "number": 33,
+  "name": "Motisma",
+  "rarity": "D2",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Rotom",
+  "entityKind": "PK",
+  "entityId": 23390,
+  "type": "Électrique"
+ },
+ {
+  "id": "C2-34",
+  "setId": "C2",
+  "number": 34,
+  "name": "Anchwatt",
+  "rarity": "D1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Tynamo",
+  "entityKind": "PK",
+  "entityId": 23400,
+  "type": "Électrique"
+ },
+ {
+  "id": "C2-35",
+  "setId": "C2",
+  "number": 35,
+  "name": "Lampéroie",
+  "rarity": "D2",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Eelektrik",
+  "entityKind": "PK",
+  "entityId": 23410,
+  "type": "Électrique"
+ },
+ {
+  "id": "C2-36",
+  "setId": "C2",
+  "number": 36,
+  "name": "Méga-Ohmassacre",
+  "rarity": "D4",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Mega Eelektross",
+  "entityKind": "PK",
+  "entityId": 23420,
+  "type": "Électrique"
+ },
+ {
+  "id": "C2-37",
+  "setId": "C2",
+  "number": 37,
+  "name": "Limonde",
+  "rarity": "D1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Stunfisk",
+  "entityKind": "PK",
+  "entityId": 23430,
+  "type": "Électrique"
+ },
+ {
+  "id": "C2-38",
+  "setId": "C2",
+  "number": 38,
+  "name": "Morpeko",
+  "rarity": "D1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Morpeko",
+  "entityKind": "PK",
+  "entityId": 23440,
+  "type": "Électrique"
+ },
+ {
+  "id": "C2-39",
+  "setId": "C2",
+  "number": 39,
+  "name": "Togepi",
+  "rarity": "D1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Togepi",
+  "entityKind": "PK",
+  "entityId": 22960,
+  "type": "Psy"
+ },
+ {
+  "id": "C2-40",
+  "setId": "C2",
+  "number": 40,
+  "name": "Togetic",
+  "rarity": "D1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Togetic",
+  "entityKind": "PK",
+  "entityId": 23450,
+  "type": "Psy"
+ },
+ {
+  "id": "C2-41",
+  "setId": "C2",
+  "number": 41,
+  "name": "Togekiss",
+  "rarity": "D3",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Togekiss",
+  "entityKind": "PK",
+  "entityId": 23460,
+  "type": "Psy"
+ },
+ {
+  "id": "C2-42",
+  "setId": "C2",
+  "number": 42,
+  "name": "Natu",
+  "rarity": "D1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Natu",
+  "entityKind": "PK",
+  "entityId": 23470,
+  "type": "Psy"
+ },
+ {
+  "id": "C2-43",
+  "setId": "C2",
+  "number": 43,
+  "name": "Xatu",
+  "rarity": "D2",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Xatu",
+  "entityKind": "PK",
+  "entityId": 23480,
+  "type": "Psy"
+ },
+ {
+  "id": "C2-44",
+  "setId": "C2",
+  "number": 44,
+  "name": "Cryptéro",
+  "rarity": "D1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Sigilyph",
+  "entityKind": "PK",
+  "entityId": 23490,
+  "type": "Psy"
+ },
+ {
+  "id": "C2-45",
+  "setId": "C2",
+  "number": 45,
+  "name": "Viskuse",
+  "rarity": "D1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Frillish",
+  "entityKind": "PK",
+  "entityId": 23500,
+  "type": "Psy"
+ },
+ {
+  "id": "C2-46",
+  "setId": "C2",
+  "number": 46,
+  "name": "Moyade",
+  "rarity": "D1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Jellicent",
+  "entityKind": "PK",
+  "entityId": 23510,
+  "type": "Psy"
+ },
+ {
+  "id": "C2-47",
+  "setId": "C2",
+  "number": 47,
+  "name": "Hoopa",
+  "rarity": "D3",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Hoopa",
+  "entityKind": "PK",
+  "entityId": 23520,
+  "type": "Psy"
+ },
+ {
+  "id": "C2-48",
+  "setId": "C2",
+  "number": 48,
+  "name": "Théffroi",
+  "rarity": "D1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Sinistea",
+  "entityKind": "PK",
+  "entityId": 23530,
+  "type": "Psy"
+ },
+ {
+  "id": "C2-49",
+  "setId": "C2",
+  "number": 49,
+  "name": "Polthégeist",
+  "rarity": "D2",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Polteageist",
+  "entityKind": "PK",
+  "entityId": 23540,
+  "type": "Psy"
+ },
+ {
+  "id": "C2-50",
+  "setId": "C2",
+  "number": 50,
+  "name": "Machoc",
+  "rarity": "D1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Machop",
+  "entityKind": "PK",
+  "entityId": 23550,
+  "type": "Combat"
+ },
+ {
+  "id": "C2-51",
+  "setId": "C2",
+  "number": 51,
+  "name": "Machopeur",
+  "rarity": "D2",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Machoke",
+  "entityKind": "PK",
+  "entityId": 23560,
+  "type": "Combat"
+ },
+ {
+  "id": "C2-52",
+  "setId": "C2",
+  "number": 52,
+  "name": "Mackogneur",
+  "rarity": "D3",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Machamp",
+  "entityKind": "PK",
+  "entityId": 23570,
+  "type": "Combat"
+ },
+ {
+  "id": "C2-53",
+  "setId": "C2",
+  "number": 53,
+  "name": "Barloche",
+  "rarity": "D1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Barboach",
+  "entityKind": "PK",
+  "entityId": 23580,
+  "type": "Combat"
+ },
+ {
+  "id": "C2-54",
+  "setId": "C2",
+  "number": 54,
+  "name": "Barbicha",
+  "rarity": "D2",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Whiscash",
+  "entityKind": "PK",
+  "entityId": 23590,
+  "type": "Combat"
+ },
+ {
+  "id": "C2-55",
+  "setId": "C2",
+  "number": 55,
+  "name": "Balbuto",
+  "rarity": "D1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Baltoy",
+  "entityKind": "PK",
+  "entityId": 23600,
+  "type": "Combat"
+ },
+ {
+  "id": "C2-56",
+  "setId": "C2",
+  "number": 56,
+  "name": "Kaorine",
+  "rarity": "D2",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Claydol",
+  "entityKind": "PK",
+  "entityId": 23610,
+  "type": "Combat"
+ },
+ {
+  "id": "C2-57",
+  "setId": "C2",
+  "number": 57,
+  "name": "Relicanth",
+  "rarity": "D2",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Relicanth",
+  "entityKind": "PK",
+  "entityId": 23620,
+  "type": "Combat"
+ },
+ {
+  "id": "C2-58",
+  "setId": "C2",
+  "number": 58,
+  "name": "Bacabouh",
+  "rarity": "D1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Sandygast",
+  "entityKind": "PK",
+  "entityId": 23630,
+  "type": "Combat"
+ },
+ {
+  "id": "C2-59",
+  "setId": "C2",
+  "number": 59,
+  "name": "Trépassable",
+  "rarity": "D1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Palossand",
+  "entityKind": "PK",
+  "entityId": 23640,
+  "type": "Combat"
+ },
+ {
+  "id": "C2-60",
+  "setId": "C2",
+  "number": 60,
+  "name": "Carvanha",
+  "rarity": "D1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Carvanha",
+  "entityKind": "PK",
+  "entityId": 23650,
+  "type": "Obscurité"
+ },
+ {
+  "id": "C2-61",
+  "setId": "C2",
+  "number": 61,
+  "name": "Sharpedo",
+  "rarity": "D2",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Sharpedo",
+  "entityKind": "PK",
+  "entityId": 23660,
+  "type": "Obscurité"
+ },
+ {
+  "id": "C2-62",
+  "setId": "C2",
+  "number": 62,
+  "name": "Chacripan",
+  "rarity": "D1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Purrloin",
+  "entityKind": "PK",
+  "entityId": 23670,
+  "type": "Obscurité"
+ },
+ {
+  "id": "C2-63",
+  "setId": "C2",
+  "number": 63,
+  "name": "Léopardus",
+  "rarity": "D1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Liepard",
+  "entityKind": "PK",
+  "entityId": 23680,
+  "type": "Obscurité"
+ },
+ {
+  "id": "C2-64",
+  "setId": "C2",
+  "number": 64,
+  "name": "Scalpion",
+  "rarity": "D1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Pawniard",
+  "entityKind": "PK",
+  "entityId": 23690,
+  "type": "Obscurité"
+ },
+ {
+  "id": "C2-65",
+  "setId": "C2",
+  "number": 65,
+  "name": "Scalproie",
+  "rarity": "D2",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Bisharp",
+  "entityKind": "PK",
+  "entityId": 23700,
+  "type": "Obscurité"
+ },
+ {
+  "id": "C2-66",
+  "setId": "C2",
+  "number": 66,
+  "name": "Scalpereur",
+  "rarity": "D3",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Kingambit",
+  "entityKind": "PK",
+  "entityId": 23710,
+  "type": "Obscurité"
+ },
+ {
+  "id": "C2-67",
+  "setId": "C2",
+  "number": 67,
+  "name": "Venalgue",
+  "rarity": "D1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Skrelp",
+  "entityKind": "PK",
+  "entityId": 23720,
+  "type": "Obscurité"
+ },
+ {
+  "id": "C2-68",
+  "setId": "C2",
+  "number": 68,
+  "name": "Kravarech",
+  "rarity": "D2",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Dragalge",
+  "entityKind": "PK",
+  "entityId": 23730,
+  "type": "Obscurité"
+ },
+ {
+  "id": "C2-69",
+  "setId": "C2",
+  "number": 69,
+  "name": "Miaouss de Galar",
+  "rarity": "D1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Galarian Meowth",
+  "entityKind": "PK",
+  "entityId": 23740,
+  "type": "Métal"
+ },
+ {
+  "id": "C2-70",
+  "setId": "C2",
+  "number": 70,
+  "name": "Berserkatt de Galar",
+  "rarity": "D4",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Galarian Perrserker",
+  "entityKind": "PK",
+  "entityId": 23750,
+  "type": "Métal"
+ },
+ {
+  "id": "C2-71",
+  "setId": "C2",
+  "number": 71,
+  "name": "Mysdibule",
+  "rarity": "D1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Mawile",
+  "entityKind": "PK",
+  "entityId": 23760,
+  "type": "Métal"
+ },
+ {
+  "id": "C2-72",
+  "setId": "C2",
+  "number": 72,
+  "name": "Jirachi",
+  "rarity": "D3",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Jirachi",
+  "entityKind": "PK",
+  "entityId": 23770,
+  "type": "Métal"
+ },
+ {
+  "id": "C2-73",
+  "setId": "C2",
+  "number": 73,
+  "name": "Fantyrm",
+  "rarity": "D1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Dreepy",
+  "entityKind": "PK",
+  "entityId": 23780,
+  "type": "Dragon"
+ },
+ {
+  "id": "C2-74",
+  "setId": "C2",
+  "number": 74,
+  "name": "Dispareptil",
+  "rarity": "D2",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Drakloak",
+  "entityKind": "PK",
+  "entityId": 23790,
+  "type": "Dragon"
+ },
+ {
+  "id": "C2-75",
+  "setId": "C2",
+  "number": 75,
+  "name": "Lanssorien",
+  "rarity": "D3",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Dragapult",
+  "entityKind": "PK",
+  "entityId": 23800,
+  "type": "Dragon"
+ },
+ {
+  "id": "C2-76",
+  "setId": "C2",
+  "number": 76,
+  "name": "Roucool",
+  "rarity": "D1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Pidgey",
+  "entityKind": "PK",
+  "entityId": 23810,
+  "type": "Incolore"
+ },
+ {
+  "id": "C2-77",
+  "setId": "C2",
+  "number": 77,
+  "name": "Roucoups",
+  "rarity": "D1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Pidgeotto",
+  "entityKind": "PK",
+  "entityId": 23820,
+  "type": "Incolore"
+ },
+ {
+  "id": "C2-78",
+  "setId": "C2",
+  "number": 78,
+  "name": "Roucarnage",
+  "rarity": "D2",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Pidgeot",
+  "entityKind": "PK",
+  "entityId": 23830,
+  "type": "Incolore"
+ },
+ {
+  "id": "C2-79",
+  "setId": "C2",
+  "number": 79,
+  "name": "Lugia",
+  "rarity": "D4",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Lugia",
+  "entityKind": "PK",
+  "entityId": 23840,
+  "type": "Incolore"
+ },
+ {
+  "id": "C2-80",
+  "setId": "C2",
+  "number": 80,
+  "name": "Gouroutan",
+  "rarity": "D1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Oranguru",
+  "entityKind": "PK",
+  "entityId": 23850,
+  "type": "Incolore"
+ },
+ {
+  "id": "C2-81",
+  "setId": "C2",
+  "number": 81,
+  "name": "Gribouraigne",
+  "rarity": "D1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Shroodle",
+  "entityKind": "PK",
+  "entityId": 23860,
+  "type": "Incolore"
+ },
+ {
+  "id": "C2-82",
+  "setId": "C2",
+  "number": 82,
+  "name": "Tag-Tag",
+  "rarity": "D2",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Grafaiai",
+  "entityKind": "PK",
+  "entityId": 23870,
+  "type": "Incolore"
+ },
+ {
+  "id": "C2-83",
+  "setId": "C2",
+  "number": 83,
+  "name": "Argent'Aile",
+  "rarity": "D2",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Silver Feather",
+  "entityKind": "TR",
+  "entityId": 1810,
+  "type": "Objet"
+ },
+ {
+  "id": "C2-84",
+  "setId": "C2",
+  "number": 84,
+  "name": "Bombe Géante",
+  "rarity": "D2",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Giant Bomb",
+  "entityKind": "TR",
+  "entityId": 1820,
+  "type": "Outil Pokémon"
+ },
+ {
+  "id": "C2-85",
+  "setId": "C2",
+  "number": 85,
+  "name": "Narica",
+  "rarity": "D2",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Canari",
+  "entityKind": "TR",
+  "entityId": 1830,
+  "type": "Supporter"
+ },
+ {
+  "id": "C2-86",
+  "setId": "C2",
+  "number": 86,
+  "name": "Pieris",
+  "rarity": "D2",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Grimsley",
+  "entityKind": "TR",
+  "entityId": 1840,
+  "type": "Supporter"
+ },
+ {
+  "id": "C2-87",
+  "setId": "C2",
+  "number": 87,
+  "name": "Explorateur Novice",
+  "rarity": "D2",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Young Expeditioner",
+  "entityKind": "TR",
+  "entityId": 1850,
+  "type": "Supporter"
+ },
+ {
+  "id": "C2-88",
+  "setId": "C2",
+  "number": 88,
+  "name": "Temple Submergé",
+  "rarity": "D2",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Sunken Temple",
+  "entityKind": "TR",
+  "entityId": 1860,
+  "type": "Stade"
+ },
+ {
+  "id": "C2-89",
+  "setId": "C2",
+  "number": 89,
+  "name": "Joliflor",
+  "rarity": "E1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Bellossom",
+  "entityKind": "PK",
+  "entityId": 23110,
+  "type": "Plante"
+ },
+ {
+  "id": "C2-90",
+  "setId": "C2",
+  "number": 90,
+  "name": "Feunnec",
+  "rarity": "E1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Fennekin",
+  "entityKind": "PK",
+  "entityId": 23060,
+  "type": "Feu"
+ },
+ {
+  "id": "C2-91",
+  "setId": "C2",
+  "number": 91,
+  "name": "Roussil",
+  "rarity": "E1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Braixen",
+  "entityKind": "PK",
+  "entityId": 23190,
+  "type": "Feu"
+ },
+ {
+  "id": "C2-92",
+  "setId": "C2",
+  "number": 92,
+  "name": "Froussardine",
+  "rarity": "E1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Wishiwashi",
+  "entityKind": "PK",
+  "entityId": 23320,
+  "type": "Eau"
+ },
+ {
+  "id": "C2-93",
+  "setId": "C2",
+  "number": 93,
+  "name": "Togekiss",
+  "rarity": "E1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Togekiss",
+  "entityKind": "PK",
+  "entityId": 23460,
+  "type": "Psy"
+ },
+ {
+  "id": "C2-94",
+  "setId": "C2",
+  "number": 94,
+  "name": "Polthégeist",
+  "rarity": "E1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Polteageist",
+  "entityKind": "PK",
+  "entityId": 23540,
+  "type": "Psy"
+ },
+ {
+  "id": "C2-95",
+  "setId": "C2",
+  "number": 95,
+  "name": "Mackogneur",
+  "rarity": "E1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Machamp",
+  "entityKind": "PK",
+  "entityId": 23570,
+  "type": "Combat"
+ },
+ {
+  "id": "C2-96",
+  "setId": "C2",
+  "number": 96,
+  "name": "Léopardus",
+  "rarity": "E1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Liepard",
+  "entityKind": "PK",
+  "entityId": 23680,
+  "type": "Obscurité"
+ },
+ {
+  "id": "C2-97",
+  "setId": "C2",
+  "number": 97,
+  "name": "Lanssorien",
+  "rarity": "E1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Dragapult",
+  "entityKind": "PK",
+  "entityId": 23800,
+  "type": "Dragon"
+ },
+ {
+  "id": "C2-98",
+  "setId": "C2",
+  "number": 98,
+  "name": "Gribouraigne",
+  "rarity": "E1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Shroodle",
+  "entityKind": "PK",
+  "entityId": 23860,
+  "type": "Incolore"
+ },
+ {
+  "id": "C2-99",
+  "setId": "C2",
+  "number": 99,
+  "name": "Argent'Aile",
+  "rarity": "E1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Silver Feather",
+  "entityKind": "TR",
+  "entityId": 1810,
+  "type": "Objet"
+ },
+ {
+  "id": "C2-100",
+  "setId": "C2",
+  "number": 100,
+  "name": "Méga-Goupelin",
+  "rarity": "E2",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Mega Delphox",
+  "entityKind": "PK",
+  "entityId": 23200,
+  "type": "Feu Psy"
+ },
+ {
+  "id": "C2-101",
+  "setId": "C2",
+  "number": 101,
+  "name": "Méga-Staross",
+  "rarity": "E2",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Mega Starmie",
+  "entityKind": "PK",
+  "entityId": 23270,
+  "type": "Eau"
+ },
+ {
+  "id": "C2-102",
+  "setId": "C2",
+  "number": 102,
+  "name": "Tiplouf",
+  "rarity": "E2",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Piplup",
+  "entityKind": "PK",
+  "entityId": 23310,
+  "type": "Eau"
+ },
+ {
+  "id": "C2-103",
+  "setId": "C2",
+  "number": 103,
+  "name": "Méga-Ohmassacre",
+  "rarity": "E2",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Mega Eelektross",
+  "entityKind": "PK",
+  "entityId": 23420,
+  "type": "Électrique"
+ },
+ {
+  "id": "C2-104",
+  "setId": "C2",
+  "number": 104,
+  "name": "Berserkatt de Galar",
+  "rarity": "E2",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Galarian Perrserker",
+  "entityKind": "PK",
+  "entityId": 23750,
+  "type": "Métal"
+ },
+ {
+  "id": "C2-105",
+  "setId": "C2",
+  "number": 105,
+  "name": "Lugia",
+  "rarity": "E2",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Lugia",
+  "entityKind": "PK",
+  "entityId": 23840,
+  "type": "Incolore"
+ },
+ {
+  "id": "C2-106",
+  "setId": "C2",
+  "number": 106,
+  "name": "Narica",
+  "rarity": "E2",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Canari",
+  "entityKind": "TR",
+  "entityId": 1830,
+  "type": "Supporter"
+ },
+ {
+  "id": "C2-107",
+  "setId": "C2",
+  "number": 107,
+  "name": "Pieris",
+  "rarity": "E2",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Grimsley",
+  "entityKind": "TR",
+  "entityId": 1840,
+  "type": "Supporter"
+ },
+ {
+  "id": "C2-108",
+  "setId": "C2",
+  "number": 108,
+  "name": "Explorateur Novice",
+  "rarity": "E2",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Young Expeditioner",
+  "entityKind": "TR",
+  "entityId": 1850,
+  "type": "Supporter"
+ },
+ {
+  "id": "C2-109",
+  "setId": "C2",
+  "number": 109,
+  "name": "Méga-Goupelin",
+  "rarity": "E2",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Mega Delphox",
+  "entityKind": "PK",
+  "entityId": 23200,
+  "type": "Feu Psy"
+ },
+ {
+  "id": "C2-110",
+  "setId": "C2",
+  "number": 110,
+  "name": "Méga-Staross",
+  "rarity": "E2",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Mega Starmie",
+  "entityKind": "PK",
+  "entityId": 23270,
+  "type": "Eau"
+ },
+ {
+  "id": "C2-111",
+  "setId": "C2",
+  "number": 111,
+  "name": "Tiplouf",
+  "rarity": "E2",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Piplup",
+  "entityKind": "PK",
+  "entityId": 23310,
+  "type": "Eau"
+ },
+ {
+  "id": "C2-112",
+  "setId": "C2",
+  "number": 112,
+  "name": "Méga-Ohmassacre",
+  "rarity": "E2",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Mega Eelektross",
+  "entityKind": "PK",
+  "entityId": 23420,
+  "type": "Électrique"
+ },
+ {
+  "id": "C2-113",
+  "setId": "C2",
+  "number": 113,
+  "name": "Berserkatt de Galar",
+  "rarity": "E2",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Galarian Perrserker",
+  "entityKind": "PK",
+  "entityId": 23750,
+  "type": "Métal"
+ },
+ {
+  "id": "C2-114",
+  "setId": "C2",
+  "number": 114,
+  "name": "Lugia",
+  "rarity": "E2",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Lugia",
+  "entityKind": "PK",
+  "entityId": 23840,
+  "type": "Incolore"
+ },
+ {
+  "id": "C2-115",
+  "setId": "C2",
+  "number": 115,
+  "name": "Raichu d'Alola",
+  "rarity": "E3",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Alolan Raichu",
+  "entityKind": "PK",
+  "entityId": 23360,
+  "type": "Électrique"
+ },
+ {
+  "id": "C2-116",
+  "setId": "C2",
+  "number": 116,
+  "name": "Lugia",
+  "rarity": "E3",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Lugia",
+  "entityKind": "PK",
+  "entityId": 23840,
+  "type": "Incolore"
+ },
+ {
+  "id": "C2-117",
+  "setId": "C2",
+  "number": 117,
+  "name": "Mimitoss",
+  "rarity": "S1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Venonat",
+  "entityKind": "PK",
+  "entityId": 23120,
+  "type": "Plante"
+ },
+ {
+  "id": "C2-118",
+  "setId": "C2",
+  "number": 118,
+  "name": "Aéromite",
+  "rarity": "S1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Venomoth",
+  "entityKind": "PK",
+  "entityId": 23000,
+  "type": "Plante"
+ },
+ {
+  "id": "C2-119",
+  "setId": "C2",
+  "number": 119,
+  "name": "Sovkipou",
+  "rarity": "S1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Wimpod",
+  "entityKind": "PK",
+  "entityId": 23140,
+  "type": "Plante"
+ },
+ {
+  "id": "C2-120",
+  "setId": "C2",
+  "number": 120,
+  "name": "Sarmuraï",
+  "rarity": "S1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Golisopod",
+  "entityKind": "PK",
+  "entityId": 23150,
+  "type": "Plante"
+ },
+ {
+  "id": "C2-121",
+  "setId": "C2",
+  "number": 121,
+  "name": "Hyporoi",
+  "rarity": "S1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Kingdra",
+  "entityKind": "PK",
+  "entityId": 23250,
+  "type": "Eau"
+ },
+ {
+  "id": "C2-122",
+  "setId": "C2",
+  "number": 122,
+  "name": "Wailmer",
+  "rarity": "S1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Wailmer",
+  "entityKind": "PK",
+  "entityId": 23290,
+  "type": "Eau"
+ },
+ {
+  "id": "C2-123",
+  "setId": "C2",
+  "number": 123,
+  "name": "Anchwatt",
+  "rarity": "S1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Tynamo",
+  "entityKind": "PK",
+  "entityId": 23400,
+  "type": "Électrique"
+ },
+ {
+  "id": "C2-124",
+  "setId": "C2",
+  "number": 124,
+  "name": "Lampéroie",
+  "rarity": "S1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Eelektrik",
+  "entityKind": "PK",
+  "entityId": 23410,
+  "type": "Électrique"
+ },
+ {
+  "id": "C2-125",
+  "setId": "C2",
+  "number": 125,
+  "name": "Morpeko",
+  "rarity": "S1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Morpeko",
+  "entityKind": "PK",
+  "entityId": 23440,
+  "type": "Électrique"
+ },
+ {
+  "id": "C2-126",
+  "setId": "C2",
+  "number": 126,
+  "name": "Cryptéro",
+  "rarity": "S1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Sigilyph",
+  "entityKind": "PK",
+  "entityId": 23490,
+  "type": "Psy"
+ },
+ {
+  "id": "C2-127",
+  "setId": "C2",
+  "number": 127,
+  "name": "Noadkoko d'Alola",
+  "rarity": "S2",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Alolan Exeggutor",
+  "entityKind": "PK",
+  "entityId": 21820,
+  "type": "Plante"
+ },
+ {
+  "id": "C2-128",
+  "setId": "C2",
+  "number": 128,
+  "name": "Wailord",
+  "rarity": "S2",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Wailord",
+  "entityKind": "PK",
+  "entityId": 19980,
+  "type": "Eau"
+ },
+ {
+  "id": "C2-129",
+  "setId": "C2",
+  "number": 129,
+  "name": "Motisma",
+  "rarity": "S2",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Rotom",
+  "entityKind": "PK",
+  "entityId": 20160,
+  "type": "Électrique"
+ },
+ {
+  "id": "C2-130",
+  "setId": "C2",
+  "number": 130,
+  "name": "Méga-Ohmassacre",
+  "rarity": "S2",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Mega Eelektross",
+  "entityKind": "PK",
+  "entityId": 23420,
+  "type": "Électrique"
+ },
+ {
+  "id": "C2-131",
+  "setId": "C2",
+  "number": 131,
+  "name": "Tiplouf",
+  "rarity": "C1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Piplup",
+  "entityKind": "PK",
+  "entityId": 23310,
+  "type": "Eau"
+ },
+ {
+  "id": "C2-132",
+  "setId": "C2",
+  "number": 132,
+  "name": "Jirachi",
+  "rarity": "C1",
+  "boosterIds": [
+   "C2-Unique"
+  ],
+  "image": "",
+  "nameEn": "Jirachi",
+  "entityKind": "PK",
+  "entityId": 23770,
+  "type": "Métal"
  }
 ]
