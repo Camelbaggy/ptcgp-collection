@@ -90,6 +90,14 @@ const sets = Object.values(pubSets).flat().filter((x) => {
   incomplete.push(`${x.code} (${n} / ${x.count} cartes)`)
   return false
 })
+// Extension déjà connue (promos surtout) : cartes de cards.json pas encore dans cards.extra.json
+for (const x of sets) {
+  const have = new Set(pubCards.filter((c) => c.set === x.code).map((c) => c.number))
+  const extra = (baseCards ?? []).filter((c) => c.set === x.code && !have.has(c.number))
+  if (!extra.length) continue
+  pubCards = [...pubCards, ...extra.map((c) => ({ ...c, name: String(c.name ?? '').replace(/ ex$/, '') }))]
+  console.log(`${x.code} : ${extra.length} carte(s) de cards.json absentes de cards.extra.json`)
+}
 if (incomplete.length) console.log(`Extension(s) incomplète(s), attendue(s) : ${incomplete.join(', ')}`)
 
 // French names (TCGdex): only reachable from CI; absence is only a warning.
