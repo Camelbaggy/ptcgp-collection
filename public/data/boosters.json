@@ -177,5 +177,11 @@
   "setId": "SP1",
   "name": "SP1",
   "entryOnly": true
+ },
+ {
+  "id": "C2-Unique",
+  "setId": "C2",
+  "name": "Légende des Océans d'Argent",
+  "ratesEstimated": true
  }
 ]
