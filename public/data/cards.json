@@ -66747,5 +66747,69 @@
   "image": "",
   "entityKind": "PK",
   "entityId": 24090
+ },
+ {
+  "id": "P-C-20",
+  "setId": "P-C",
+  "number": 20,
+  "name": "Feunnec",
+  "rarity": "P",
+  "boosterIds": [
+   "P-C-Promo"
+  ],
+  "image": "",
+  "nameEn": "Fennekin",
+  "type": "Feu",
+  "stage": "Base",
+  "entityKind": "PK",
+  "entityId": 23060
+ },
+ {
+  "id": "P-C-25",
+  "setId": "P-C",
+  "number": 25,
+  "name": "Wattouat",
+  "rarity": "P",
+  "boosterIds": [
+   "P-C-Promo"
+  ],
+  "image": "",
+  "nameEn": "Mareep",
+  "type": "Électrique",
+  "stage": "Base",
+  "entityKind": "PK",
+  "entityId": 11640
+ },
+ {
+  "id": "P-C-26",
+  "setId": "P-C",
+  "number": 26,
+  "name": "Lainergie",
+  "rarity": "P",
+  "boosterIds": [
+   "P-C-Promo"
+  ],
+  "image": "",
+  "nameEn": "Flaaffy",
+  "type": "Électrique",
+  "stage": "Niveau 1",
+  "entityKind": "PK",
+  "entityId": 11650
+ },
+ {
+  "id": "P-C-27",
+  "setId": "P-C",
+  "number": 27,
+  "name": "Pharamp",
+  "rarity": "P",
+  "boosterIds": [
+   "P-C-Promo"
+  ],
+  "image": "",
+  "nameEn": "Ampharos",
+  "type": "Électrique",
+  "stage": "Niveau 2",
+  "entityKind": "PK",
+  "entityId": 11660
  }
 ]
