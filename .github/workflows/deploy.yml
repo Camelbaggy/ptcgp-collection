@@ -39,7 +39,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: public/cards
-          key: cards-${{ hashFiles('public/data/cards.json') }}
+          key: cards-${{ hashFiles('public/data/cards.json', 'public/data/provisional.json') }}
           restore-keys: cards-
 
       - name: Fetch card images (individual 404s are not fatal)
@@ -48,6 +48,9 @@ jobs:
         # e.g. https://host/{set}/{n3}.webp  ({set} {num} {n3} are replaced)
         env:
           FALLBACK_URL_TEMPLATE: ${{ vars.IMAGE_FALLBACK_URL_TEMPLATE || 'https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/pocket/{set}/{set}_{n3}_EN.webp' }}
+
+      - name: Fetch card images of provisional sets (Pokekalos only, not fatal)
+        run: node scripts/fetch-images.mjs --all --primary-only --cards public/data/provisional.json || true
 
       # Set logos (Pokepedia) and booster emblems (Serebii): cached, never block the deploy.
       - name: Cache logos and emblems

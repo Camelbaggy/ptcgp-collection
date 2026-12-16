@@ -31,6 +31,8 @@ const lang = opt('lang', 'fr')
 const base = opt('base', 'https://assets.tcgdex.net')
 const dataset = opt('dataset', 'https://raw.githubusercontent.com/flibustier/pokemon-tcg-pocket-database/main/dist/cards.json')
 const strict = flag('strict')
+// --primary-only : Pokekalos (français) seulement, pour une extension provisoire (pas d'image anglaise mise en cache)
+const primaryOnly = flag('primary-only')
 // Optional 2nd source, e.g. FALLBACK_URL_TEMPLATE='https://host/{set}/{n3}.webp' ({set} {num} {n3}); tried after TCGdex.
 const fallbackTpl = process.env.FALLBACK_URL_TEMPLATE
 // Primary source: Pokekalos (French), https://www.media.pokekalos.fr/img/jeux/pocket/extensions/<set-slug>/<number>.png
@@ -70,10 +72,12 @@ async function download(urls) {
   return null
 }
 
-const raw = cardsFile ? JSON.parse(await readFile(resolve(cardsFile), 'utf8')) : await loadDataset()
+const parsed = cardsFile ? JSON.parse(await readFile(resolve(cardsFile), 'utf8')) : await loadDataset()
+// provisional.json : { sets, cards: [{ id: 'C2-1', number }] }
+const raw = Array.isArray(parsed) ? parsed : parsed.cards ?? []
 const jobs = raw
   .filter((c) => Number.isInteger(c.number) && c.number !== 0) // negative numbers (SP1--1) exist on Pokekalos only
-  .map((c) => ({ setId: c.setId ?? toSetId(c.set), number: c.number }))
+  .map((c) => ({ setId: c.setId ?? (c.set ? toSetId(c.set) : String(c.id).replace(/-[^-]+$/, '')), number: c.number }))
   .filter((j) => all || wanted.has(j.setId.toUpperCase()))
 const missingSets = [...wanted].filter((w) => !jobs.some((j) => j.setId.toUpperCase() === w))
 if (missingSets.length) console.warn('Unknown sets:', missingSets.join(', '))
@@ -86,10 +90,10 @@ async function worker() {
     const file = join(outDir, j.setId, `${id}.webp`)
     if (await exists(file)) { skipped++; continue }
     const n = String(j.number).padStart(3, '0')
-    const urls = j.number < 0 ? [] : [lang, 'en'].filter((v, i, a) => a.indexOf(v) === i)
+    const urls = j.number < 0 || primaryOnly ? [] : [lang, 'en'].filter((v, i, a) => a.indexOf(v) === i)
       .map((l) => `${base}/${l}/tcgp/${j.setId}/${n}/high.webp`)
     if (slugs[j.setId]) urls.unshift(`https://www.media.pokekalos.fr/img/jeux/pocket/extensions/${slugs[j.setId]}/${j.number}.png`)
-    if (fallbackTpl && j.number > 0) urls.push(fallbackTpl.replaceAll('{set}', j.setId).replaceAll('{num}', j.number).replaceAll('{n3}', n))
+    if (fallbackTpl && j.number > 0 && !primaryOnly) urls.push(fallbackTpl.replaceAll('{set}', j.setId).replaceAll('{num}', j.number).replaceAll('{n3}', n))
     try {
       const src = await download(urls)
       if (!src) { failed.push(id); continue }

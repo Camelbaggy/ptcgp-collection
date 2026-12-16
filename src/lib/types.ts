@@ -1,7 +1,7 @@
 export type Rarity = 'D1'|'D2'|'D3'|'D4'|'E1'|'E2'|'E3'|'S1'|'S2'|'C1'|'P'; // P = promo / sans rareté
 export interface CardSet extends Stamp { id: string; name: string; nameEn?: string; releaseDate?: string; order: number;
   /** Extension créée depuis Pokémon-Zone avant sa sortie dans les données livrées (noms anglais) : remplacée à leur arrivée. */
-  provisional?: true; }
+  provisional?: true; /** extension provisoire dont les images françaises sont livrées (Pokékalos), plus celles de Pokémon-Zone */ localImages?: true }
 export interface Booster extends Stamp { id: string; setId: string; name: string;
   /** Taux d'obtention copiés d'une extension voisine (pas encore vérifiés) : l'UI affiche « taux estimés ». */
   ratesEstimated?: boolean;
