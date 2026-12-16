@@ -8,18 +8,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          mkdir -p probe/out; A="ptcgp-collection-build"
-          B=https://www.pokekalos.fr/jeux/mobile/pocket/
-          curl -sS -A "$A" -o probe/out/hub.html "$B" || true; sleep 1
-          grep -o 'href="[^"]*"' probe/out/hub.html | sort -u > probe/out/hub.links.txt
-          grep -o 'href="/jeux/mobile/pocket/[^"]*"' probe/out/hub.html | sed 's/^href="//;s/"$//' | sort -u | grep -v articles- | head -60 > probe/out/sub.txt || true
-          for p in $(cat probe/out/sub.txt); do
-            n=$(echo "$p" | tr -c 'a-zA-Z0-9\n' _)
-            curl -sS -A "$A" -o probe/out/p$n.html "https://www.pokekalos.fr$p" || true
-            grep -o 'media.pokekalos.fr[^"'"'"' )]*boosters/[^"'"'"' )]*' probe/out/p$n.html | sort -u >> probe/out/boosters.txt || true
-            sleep 0.7
-          done
-          touch probe/out/boosters.txt; sort -u probe/out/boosters.txt -o probe/out/boosters.txt; cp probe/out/hub.html probe/out/hub.keep
-          rm -f probe/out/p*.html
+          rm -rf probe/out; mkdir -p probe/out; A="ptcgp-collection-build (GitHub Actions)"
+          P="L%C3%A9gende_des_Oc%C3%A9ans_d'Argent"
+          curl -sS -A "$A" -o probe/out/page.json "https://www.pokepedia.fr/api.php?action=parse&page=$P&prop=wikitext|images&format=json&redirects=1" || true
+          sleep 1
+          curl -sS -A "$A" -o probe/out/logos.json "https://www.pokepedia.fr/api.php?action=query&list=allimages&aiprefix=Logo_L&ailimit=500&aiprop=url&format=json" || true
+          ls -la probe/out; head -c 300 probe/out/page.json
           git config user.name probe; git config user.email probe@users.noreply.github.com
-          git add probe; git commit -m "probe-data" ; git push
+          git add -A probe; git commit -m "probe-data" ; git push
