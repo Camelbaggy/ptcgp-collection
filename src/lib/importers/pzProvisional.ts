@@ -14,7 +14,8 @@ export const PZ_CARD_IMAGE = (asset: string) => `https://assets.pokemon-zone.com
  * Images : celles de Pokémon-Zone (anglaises), lues sur leur CDN. Même chose pour les nouvelles promos
  * d'une extension promo déjà livrée (P-C) : seules les cartes absentes sont ajoutées.
  */
-export function provisionalFromPz(pages: PzCollectionPage[], sets: CardSet[], knownCardIds: ReadonlySet<string> = new Set(), today = new Date().toISOString().slice(0, 10)): { sets: CardSet[]; cards: Card[] } {
+export function provisionalFromPz(pages: PzCollectionPage[], sets: CardSet[], knownCards: readonly Card[] = [], today = new Date().toISOString().slice(0, 10)): { sets: CardSet[]; cards: Card[] } {
+  const knownById = new Map(knownCards.map((c) => [c.id, c]))
   const ids = sets.map((s) => s.id)
   const byId = new Map(sets.map((s) => [s.id, s]))
   let order = Math.max(0, ...sets.map((s) => s.order)) + 1
@@ -36,7 +37,14 @@ export function provisionalFromPz(pages: PzCollectionPage[], sets: CardSet[], kn
     for (const r of page.rows) {
       if (setIdFromSlug(r.slug, ids) !== setId || !Number.isInteger(r.number)) continue
       const id = `${setId}-${r.number}`
-      if (promoOnly && knownCardIds.has(id)) continue
+      if (promoOnly && knownById.has(id)) continue
+      const prev = knownById.get(id)
+      // carte provisoire déjà connue (noms français de `provisional.json`) : on n'y ajoute que l'image et l'entité
+      if (prev) {
+        const img = r.image ? PZ_CARD_IMAGE(r.image) : prev.image
+        cards.set(id, { ...prev, ...(img ? { image: img } : {}), ...(prev.entityId === undefined && r.entityId !== undefined ? { entityId: r.entityId, entityKind: r.entityKind } : {}) })
+        continue
+      }
       cards.set(id, {
         id, setId, number: r.number, name: r.nameEn || `N° ${r.number}`, nameEn: r.nameEn || undefined,
         rarity: r.rarity ?? (promoOnly ? 'P' : 'D1'), boosterIds: [],
@@ -48,4 +56,37 @@ export function provisionalFromPz(pages: PzCollectionPage[], sets: CardSet[], kn
   // promos d'une extension livrée : remplacées comme les autres cartes quand les données livrées les contiennent
   const withCards = new Set([...cards.values()].map((c) => c.setId))
   return { sets: [...outSets.values()].filter((s) => withCards.has(s.id)), cards: [...cards.values()] }
+}
+
+/** `public/data/provisional.json` : extension sortie, absente de la base communautaire, recopiée de Poképédia. */
+export interface ProvisionalData {
+  sets: { id: string; name: string; nameEn?: string; releaseDate?: string }[]
+  cards: { id: string; number: number; name: string; rarity: Card['rarity']; type?: string }[]
+}
+
+/**
+ * Lignes à écrire pour les extensions de `provisional.json` qui ne sont pas encore livrées : noms
+ * français, rareté et type ; l'image et l'entité lues sur Pokémon-Zone sont gardées. Rien pour une
+ * extension livrée (ses vraies données l'emportent). Seulement ce qui change.
+ */
+export function provisionalRows(data: ProvisionalData, sets: CardSet[], cards: readonly Card[]): { sets: CardSet[]; cards: Card[] } {
+  const byId = new Map(sets.map((s) => [s.id, s]))
+  const cardById = new Map(cards.map((c) => [c.id, c]))
+  let order = Math.max(0, ...sets.map((s) => s.order)) + 1
+  const outSets: CardSet[] = []
+  const outCards: Card[] = []
+  for (const ps of data.sets ?? []) {
+    const cur = byId.get(ps.id)
+    if (cur && !cur.provisional) continue
+    const next: CardSet = { ...(cur ?? { order: order++ }), id: ps.id, name: ps.name, nameEn: ps.nameEn, releaseDate: ps.releaseDate ?? cur?.releaseDate, provisional: true }
+    if (!cur || cur.name !== next.name || cur.nameEn !== next.nameEn || cur.releaseDate !== next.releaseDate) outSets.push(next)
+    for (const pc of data.cards ?? []) {
+      if (!pc.id.startsWith(ps.id + '-')) continue
+      const prev = cardById.get(pc.id)
+      const c: Card = { ...(prev ?? { boosterIds: [] }), id: pc.id, setId: ps.id, number: pc.number, name: pc.name, rarity: pc.rarity, ...(pc.type ? { type: pc.type } : {}), nameEn: prev?.nameEn }
+      if (c.nameEn === undefined) delete c.nameEn
+      if (!prev || prev.name !== c.name || prev.rarity !== c.rarity || prev.type !== c.type) outCards.push(c)
+    }
+  }
+  return { sets: outSets, cards: outCards }
 }

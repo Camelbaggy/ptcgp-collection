@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { provisionalFromPz } from './pzProvisional'
+import { provisionalFromPz, provisionalRows } from './pzProvisional'
 import type { CardSet } from '../types'
 
 const sets: CardSet[] = [{ id: 'C1', name: 'Fusion Double', order: 30 }, { id: 'P-C', name: 'Promo-C', order: 31 }]
@@ -10,7 +10,7 @@ const page = (setSlug: string, rows: [string, number, string, string?][]) => ({
 
 describe('provisionalFromPz', () => {
   it('crée une extension provisoire pour un code inconnu, avec les ids des données livrées', () => {
-    const r = provisionalFromPz([page('c2', [['c2', 1, 'Bulbasaur', 'D1'], ['c2', 2, 'Ivysaur', 'D2'], ['c1', 5, 'Reprint']])], sets, new Set(), '2026-12-16')
+    const r = provisionalFromPz([page('c2', [['c2', 1, 'Bulbasaur', 'D1'], ['c2', 2, 'Ivysaur', 'D2'], ['c1', 5, 'Reprint']])], sets, [], '2026-12-16')
     expect(r.sets).toEqual([{ id: 'C2', name: 'C2 (provisoire)', nameEn: 'C2', releaseDate: '2026-12-16', order: 32, provisional: true }])
     expect(r.cards.map((c) => [c.id, c.name, c.rarity, c.boosterIds.length])).toEqual([['C2-1', 'Bulbasaur', 'D1', 0], ['C2-2', 'Ivysaur', 'D2', 0]])
   })
@@ -27,11 +27,35 @@ describe('provisionalFromPz', () => {
   })
   it('ajoute seulement les promos absentes d\'une extension promo livrée', () => {
     const r = provisionalFromPz([page('promo-c', [['promo-c', 1, 'Old'], ['promo-c', 20, 'New']]), page('b4b', [['b4b', 300, 'Reprint', 'D1']])],
-      [...sets, { id: 'B4b', name: 'Deluxe', order: 20 }], new Set(['P-C-1']))
+      [...sets, { id: 'B4b', name: 'Deluxe', order: 20 }], [{ id: 'P-C-1', setId: 'P-C', number: 1, name: 'Old', rarity: 'P', boosterIds: [] }])
     expect(r.sets).toEqual([])
     expect(r.cards.map((c) => [c.id, c.rarity, c.setId])).toEqual([['P-C-20', 'P', 'P-C']])
   })
   it('pas d\'extension sans cartes', () => {
     expect(provisionalFromPz([page('c2', [])], sets)).toEqual({ sets: [], cards: [] })
+  })
+})
+
+describe('provisionalRows', () => {
+  const data = { sets: [{ id: 'C2', name: "Légende des Océans d'Argent", nameEn: 'Legend of the Silver Ocean', releaseDate: '2026-12-16' }],
+    cards: [{ id: 'C2-1', number: 1, name: 'Mystherbe', rarity: 'D1' as const, type: 'Plante' }] }
+  it('crée l\'extension en français, puis garde l\'image lue sur Pokémon-Zone', () => {
+    const r = provisionalRows(data, sets, [])
+    expect(r.sets[0]).toMatchObject({ id: 'C2', name: "Légende des Océans d'Argent", provisional: true, order: 32 })
+    expect(r.cards).toEqual([{ boosterIds: [], id: 'C2-1', setId: 'C2', number: 1, name: 'Mystherbe', rarity: 'D1', type: 'Plante' }])
+    const fromPz = { id: 'C2-1', setId: 'C2', number: 1, name: 'Oddish', nameEn: 'Oddish', rarity: 'D1' as const, boosterIds: [], image: 'https://x/a.webp', entityId: 5, entityKind: 'PK' as const }
+    const r2 = provisionalRows(data, [...sets, { ...r.sets[0] }], [fromPz])
+    expect(r2.sets).toEqual([])
+    expect(r2.cards[0]).toMatchObject({ name: 'Mystherbe', nameEn: 'Oddish', image: 'https://x/a.webp', entityId: 5 })
+    expect(provisionalRows(data, [...sets, { ...r.sets[0] }], r2.cards)).toEqual({ sets: [], cards: [] })
+  })
+  it('rien quand l\'extension est livrée', () => {
+    expect(provisionalRows(data, [...sets, { id: 'C2', name: 'Vraie', order: 32 }], [])).toEqual({ sets: [], cards: [] })
+  })
+  it('import Pokémon-Zone d\'une carte provisoire : garde le nom français', () => {
+    const known = [{ id: 'C2-1', setId: 'C2', number: 1, name: 'Mystherbe', rarity: 'D1' as const, boosterIds: [] }]
+    const prov: CardSet[] = [...sets, { id: 'C2', name: "Légende des Océans d'Argent", order: 32, provisional: true }]
+    const r = provisionalFromPz([{ setSlug: 'c2', hasMore: false, rows: [{ slug: 'c2', number: 1, count: 1, nameEn: 'Oddish', image: 'CardPreviews/x.webp' }] }], prov, known)
+    expect(r.cards[0]).toMatchObject({ name: 'Mystherbe', image: expect.stringContaining('CardPreviews/x.webp') })
   })
 })

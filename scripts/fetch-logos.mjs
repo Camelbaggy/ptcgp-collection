@@ -84,6 +84,11 @@ async function findLogo(set) {
 }
 
 const sets = JSON.parse(await readFile(setsFile, 'utf8'))
+// extensions sorties mais pas encore livrées (public/data/provisional.json, à côté de sets.json)
+try {
+  const prov = JSON.parse(await readFile(join(dirname(setsFile), 'provisional.json'), 'utf8'))
+  for (const s of prov.sets ?? []) if (!sets.some((x) => x.id === s.id)) sets.push(s)
+} catch { /* pas d'extension provisoire */ }
 const stats = { written: 0, skipped: 0, missing: [], errors: [] }
 await mkdir(outDir, { recursive: true })
 for (const set of sets) {
