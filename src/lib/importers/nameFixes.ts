@@ -17,6 +17,15 @@ export const NAME_FIX_BY_ID: Record<string, string> = {
   'P-C-25': 'Wattouat', // Mareep
   'P-C-26': 'Lainergie', // Flaaffy
   'P-C-27': 'Pharamp', // Ampharos
+  'P-C-14': 'Aéromite', // Venomoth
+  'P-C-15': 'Chétiflor', // Bellsprout
+  'P-C-16': 'Boustiflor', // Weepinbell
+  'P-C-17': 'Méga-Empiflor', // Mega Victreebel
+  'P-C-18': 'Scarhino', // Heracross
+  'P-C-19': 'Pyrax', // Volcarona
+  'P-C-21': 'Frison', // Bouffalant
+  'P-C-22': 'Gourmelet', // Lechonk
+  'P-C-23': 'Goyah', // Alder
 }
 
 /** Spelling variants (same Pokémon, English name given) -> official French spelling. */
