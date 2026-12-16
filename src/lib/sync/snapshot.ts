@@ -34,7 +34,9 @@ export async function buildSnapshot(): Promise<SyncSnapshot> {
     db.owned.toArray(), db.wishlist.toArray(), db.history.toArray(),
     db.sets.toArray(), db.boosters.toArray(), db.cards.toArray(), db.rates.toArray(), db.tombstones.toArray(), db.importedEvents.toArray(),
   ])
-  const userSets = sets.filter((s) => !shipped.has(s.id))
+  // extensions provisoires (sortie du jour) : propres à chaque appareil, refaites depuis `provisional.json`
+  // et Pokémon-Zone, jamais synchronisées (sinon des noms anglais d'un import Pokémon-Zone écrasent les noms français)
+  const userSets = sets.filter((s) => !shipped.has(s.id) && !s.provisional)
   const userSetIds = new Set(userSets.map((s) => s.id))
   const userBoosters = boosters.filter((b) => userSetIds.has(b.setId))
   const ub = new Set(userBoosters.map((b) => b.id))
@@ -66,6 +68,8 @@ export async function applyChanges(res: MergeResult): Promise<void> {
 
 async function applyChangesInner(res: MergeResult): Promise<void> {
   const shipped = await shippedSetIds()
+  // extensions provisoires locales : traitées comme livrées (voir buildSnapshot)
+  for (const s of await db.sets.toArray()) if (s.provisional) shipped.add(s.id)
   for (const name of SYNC_TABLES) {
     const keys = new Set(res.localChanges[name])
     if (!keys.size) continue
@@ -78,7 +82,7 @@ async function applyChangesInner(res: MergeResult): Promise<void> {
     }
     const live: SyncRow[] = []
     for (const r of rows) {
-      if (name === 'sets' && shipped.has(String(r.id))) continue
+      if (name === 'sets' && (shipped.has(String(r.id)) || r.provisional)) continue
       if ((name === 'boosters' || name === 'cards') && shipped.has(String(r.setId))) continue
       if (r.deleted) {
         if (name === 'owned' || name === 'wishlist' || name === 'history' || name === 'importedEvents') {

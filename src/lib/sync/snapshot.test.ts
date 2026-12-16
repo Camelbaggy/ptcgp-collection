@@ -31,6 +31,20 @@ beforeEach(async () => {
 })
 
 describe('buildSnapshot', () => {
+  it("n'envoie ni ne reçoit les extensions provisoires (noms français gardés)", async () => {
+    await db.sets.put({ id: 'C2', name: 'Légende', nameEn: 'C2', releaseDate: '2026-12-16', order: 2, provisional: true })
+    await db.cards.put({ ...(card('C2-1', 'C2') as object), id: 'C2-1', setId: 'C2', number: 1, rarity: 'D1', name: 'Mystherbe', boosterIds: [] })
+    const s = await buildSnapshot()
+    expect(s.tables.sets).toHaveLength(0)
+    expect(s.tables.cards).toHaveLength(0)
+    const drive: SyncSnapshot = { ...s, deviceId: 'dB', tables: { ...s.tables,
+      sets: [{ id: 'C2', name: 'C2 (provisoire)', nameEn: 'C2', releaseDate: '2026-12-16', order: 2, provisional: true, updatedAt: '2030-01-01T00:00:00Z', by: 'dB' }],
+      cards: [{ ...(card('C2-1', 'C2') as object), name: 'Oddish', boosterIds: [], updatedAt: '2030-01-01T00:00:00Z', by: 'dB' }] } }
+    await mergeIntoLocal(drive)
+    expect((await db.cards.get('C2-1'))?.name).toBe('Mystherbe')
+    expect((await db.sets.get('C2'))?.name).toBe('Légende')
+  })
+
   it('contient les lignes utilisateur et les marques de suppression, pas les cartes livrées', async () => {
     await addPack('A1-X', ['A1-1', 'A1-2'])
     await setOwned('A1-2', 0)
