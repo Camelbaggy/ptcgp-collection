@@ -43,6 +43,8 @@ export interface PzSyncOptions {
   sets?: string[]
   /** mode `sets` : lire aussi l'accueil, les stats, les collections à thème et les souhaits */
   withProfile?: boolean
+  /** mode `sets` : ajouter les extensions du profil absentes de `knownSets` (extension pas encore dans les données) */
+  withNew?: boolean
   onProgress?: (p: PzProgress) => void
   /** durées en ms ; réduites dans les tests */
   timing?: Partial<typeof TIMING>
@@ -160,6 +162,18 @@ export async function runPzSync(host: PzHost, o: PzSyncOptions): Promise<string>
       await load('sets/', 'extensions')
       try { codes = (JSON.parse((await host.eval(setCodesJs(player))) ?? '[]') as string[]).filter((c) => /^[A-Za-z0-9-]+$/.test(c)) } catch { codes = [] }
       if (!codes.length) codes = o.knownSets
+    } else if (o.mode === 'sets' && o.withNew) {
+      progress('run', 'Nouvelles extensions…')
+      try {
+        await load('sets/', 'extensions')
+        const known = new Set(o.knownSets.map((c) => c.toUpperCase()))
+        const fresh = (JSON.parse((await host.eval(setCodesJs(player))) ?? '[]') as string[])
+          .filter((c) => /^[A-Za-z0-9-]+$/.test(c) && !known.has(c.toUpperCase()))
+        codes = [...fresh, ...codes.filter((c) => !fresh.includes(c))]
+      } catch (e) {
+        if (e instanceof PzCancelled) throw e
+        // liste illisible : on lit seulement les extensions choisies
+      }
     }
     const total = subs.length + codes.length
     let done = 0

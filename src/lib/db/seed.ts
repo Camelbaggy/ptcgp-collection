@@ -87,7 +87,7 @@ export async function planReseed(bundle: Pick<DataBundle, 'sets' | 'boosters' | 
   const previous = new Set(prevShipped)
   const notices: string[] = []
   if (hadData && prevShipped.length) {
-    const present = new Set((await db.sets.toArray()).map((s) => s.id))
+    const present = new Set((await db.sets.toArray()).filter((s) => !s.provisional).map((s) => s.id))
     for (const s of bundle.sets) if (!previous.has(s.id) && !present.has(s.id)) notices.push(s.id)
   }
   return { drop, bundleBoosterIds, rates, notices }

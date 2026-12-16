@@ -62,7 +62,7 @@ export function PzSyncMass({ player, sets, regular, special }: { player: string;
   const all = [...[...regular].reverse(), ...special]
   const chosen = all.filter((x) => !offSet.has(x.id))
   const toggle = (id: string, on: boolean) => setOff(on ? off.filter((x) => x !== id) : [...off, id])
-  const go = () => void startPzSync(player, 'sets', knownCodes(sets), { sets: chosen.map((x) => pzSetCode(x.id)), withProfile: profile })
+  const go = () => void startPzSync(player, 'sets', knownCodes(sets), { sets: chosen.map((x) => pzSetCode(x.id)), withProfile: profile, withNew: true })
   const n = chosen.length
   return (
     <div className="pzy">

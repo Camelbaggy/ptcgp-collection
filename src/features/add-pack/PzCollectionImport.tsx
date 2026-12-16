@@ -10,7 +10,8 @@ import { inflatePzPayload, parsePzCollection, parsePzPayload, pzPayloadHtml, pzP
 import PzBookmarklet from './PzBookmarklet'
 import { PzSyncMass, PzSyncOne, usePzSyncSupported } from './PzSyncPanel'
 import { takePzSyncResult, usePzSync } from '../../lib/pzSync/store'
-import type { Card } from '../../lib/types'
+import type { Card, CardSet } from '../../lib/types'
+import { provisionalFromPz } from '../../lib/importers/pzProvisional'
 import { detectPzPage, parsePzHome, parsePzStats, parsePzThemed, parsePzWishlist } from '../../lib/pzProfile/parse'
 import { resolvePzImage } from '../../lib/pzProfile/resolve'
 import { savePzSnapshot } from '../../lib/pzProfile/store'
@@ -65,6 +66,8 @@ export default function PzCollectionImport({ scope = 'mass' }: { scope?: 'set' |
   const review = useCorrectionEdits()
   const [showAll, setShowAll] = useState(false)
   const [profile, setProfile] = useState<{ saved: PzHtmlKind[]; wishes: Card[] } | null>(null)
+  const [created, setCreated] = useState<CardSet[]>([])
+  const [addedPromos, setAddedPromos] = useState(0)
   const [addWishes, setAddWishes] = useState(true)
   const input = useRef<HTMLInputElement>(null)
   const [player, setPlayer] = usePersisted('pz.player', '')
@@ -77,14 +80,17 @@ export default function PzCollectionImport({ scope = 'mass' }: { scope?: 'set' |
 
   const load = async (items: { name: string; read: () => Promise<Read | null> }[]) => {
     if (!items.length) return
-    setBusy(true); setErrors([]); setResults(null); review.reset(); setShowAll(false); setProfile(null)
+    setBusy(true); setErrors([]); setResults(null); review.reset(); setShowAll(false); setProfile(null); setCreated([]); setAddedPromos(0)
     const out: FileResult[] = []
     const errs: string[] = []
     const saved: PzHtmlKind[] = []
     let wishes: Card[] | null = null
-    const setIds = sets.map((s) => s.id)
+    let curSets = sets
+    let setIds = sets.map((s) => s.id)
+    const made: CardSet[] = []
+    let promos = 0
     try {
-      const known = await withEntities(cards)
+      let known = await withEntities(cards)
       for (const it of items) {
         try {
           const got = await it.read()
@@ -104,6 +110,20 @@ export default function PzCollectionImport({ scope = 'mass' }: { scope?: 'set' |
               saved.push(k)
             } catch { errs.push(`${it.name} : ${KIND_LABEL[k]} illisibles`) }
           }
+          // extension pas encore livrée (jour de sortie) : extension provisoire, remplacée à l'arrivée des données
+          const prov = provisionalFromPz(pages, curSets, new Set(known.map((c) => c.id)))
+          if (prov.cards.length) {
+            await db.transaction('rw', db.sets, db.cards, async () => {
+              await db.sets.bulkPut(prov.sets)
+              await db.cards.bulkPut(prov.cards)
+            })
+            const newIds = new Set(prov.cards.map((c) => c.id))
+            known = [...known.filter((c) => !newIds.has(c.id)), ...prov.cards]
+            curSets = [...curSets.filter((x) => !prov.sets.some((p) => p.id === x.id)), ...prov.sets]
+            setIds = curSets.map((x) => x.id)
+            for (const x of prov.sets) if (!made.some((m) => m.id === x.id)) made.push(x)
+            promos += prov.cards.filter((c) => !prov.sets.some((x) => x.id === c.setId)).length
+          }
           if (!pages.length && !Object.keys(html).length) { errs.push(`${it.name} : rien de reconnu. Utilise une page de ton profil Pokémon-Zone (extension, accueil, stats, collections à thème ou souhaits).`); continue }
           for (const page of pages) {
             if (page.playerId) setPlayer(page.playerId)
@@ -114,6 +134,8 @@ export default function PzCollectionImport({ scope = 'mass' }: { scope?: 'set' |
     } finally {
       setBusy(false)
       setErrors(errs)
+      setCreated(made)
+      setAddedPromos(promos)
       if (out.length || saved.length) { setResults(out); setProfile({ saved, wishes: wishes ?? [] }); setAddWishes(true) }
     }
   }
@@ -155,7 +177,7 @@ export default function PzCollectionImport({ scope = 'mass' }: { scope?: 'set' |
   const lower = changed.filter((r) => review.valueOf(r) < r.cur)
   const shown = [...(showAll ? rows : changed)].sort((a, b) => a.card.setId.localeCompare(b.card.setId) || a.card.number - b.card.number)
   const unknown = (results ?? []).flatMap((r) => r.unknown)
-  const setName = (id: string | null) => sets.find((s) => s.id === id)?.name ?? id ?? '?'
+  const setName = (id: string | null) => sets.find((s) => s.id === id)?.name ?? created.find((s) => s.id === id)?.name ?? id ?? '?'
 
   const wishes = addWishes ? profile?.wishes ?? [] : []
   const close = () => { setResults(null); review.reset(); setProfile(null) }
@@ -226,6 +248,10 @@ export default function PzCollectionImport({ scope = 'mass' }: { scope?: 'set' |
         {profile?.saved.includes('wishlist') && (profile.wishes.length
           ? <label className="vimp-all"><input type="checkbox" checked={addWishes} onChange={(e) => setAddWishes(e.target.checked)} />Ajouter {profile.wishes.length} carte{profile.wishes.length > 1 ? 's' : ''} de ta liste de souhaits Pokémon-Zone ({profile.wishes.slice(0, 4).map((c) => c.name).join(', ')}{profile.wishes.length > 4 ? '…' : ''})</label>
           : <p className="muted small">Souhaits : rien de nouveau.</p>)}
+        {created.map((x) => (
+          <p key={'prov' + x.id} className="pzc-set"><Icon name="layers" /><span>Nouvelle extension {x.id} ajoutée en attendant les données françaises (noms anglais).</span></p>
+        ))}
+        {addedPromos > 0 && <p className="pzc-set"><Icon name="layers" /><span>{addedPromos} nouvelle{addedPromos > 1 ? 's' : ''} promo{addedPromos > 1 ? 's' : ''} ajoutée{addedPromos > 1 ? 's' : ''} en attendant les données françaises (noms anglais).</span></p>}
         {results.map((r) => (
           <p key={r.file} className="pzc-set">
             {r.setId && <SetLogo setId={r.setId} name={setName(r.setId)} />}

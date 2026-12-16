@@ -50,7 +50,7 @@ export const getPzSync = (): PzSyncState => state
 /** Lance la synchro (une seule à la fois). `host` : remplaçable pour les tests. */
 export async function startPzSync(
   player: string, mode: PzSyncMode, knownSets: string[],
-  pick: { sets?: string[]; withProfile?: boolean } = {}, host: PzHost = nativePzHost(),
+  pick: { sets?: string[]; withProfile?: boolean; withNew?: boolean } = {}, host: PzHost = nativePzHost(),
 ): Promise<void> {
   if (state.status === 'running') return
   set({ ...IDLE, status: 'running', mode, sets: pick.sets ?? [], label: 'Ouverture de Pokémon-Zone…' })
