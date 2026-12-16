@@ -61,6 +61,19 @@ const SUBS: Record<'all' | 'quick' | 'stats', [string, string, string][]> = {
 
 interface Probe { host?: string; challenge?: boolean; main?: number; cards?: number; more?: boolean; error?: string }
 
+/** Extension suivante de la série la plus récente (`C1` → `C2`), absente des codes connus. */
+export function nextSetCodes(known: string[]): string[] {
+  const up = new Set(known.map((c) => c.toUpperCase()))
+  let best: [string, number] | null = null
+  for (const c of up) {
+    const m = /^([A-Z])(\d+)$/.exec(c)
+    if (m && (!best || m[1] > best[0] || (m[1] === best[0] && Number(m[2]) > best[1]))) best = [m[1], Number(m[2])]
+  }
+  if (!best) return []
+  const next = `${best[0]}${best[1] + 1}`
+  return up.has(next) ? [] : [next]
+}
+
 export async function runPzSync(host: PzHost, o: PzSyncOptions): Promise<string> {
   const T = { ...TIMING, ...o.timing }
   const sleep = o.sleep ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)))
@@ -164,16 +177,19 @@ export async function runPzSync(host: PzHost, o: PzSyncOptions): Promise<string>
       if (!codes.length) codes = o.knownSets
     } else if (o.mode === 'sets' && o.withNew) {
       progress('run', 'Nouvelles extensions…')
+      let listed: string[] = []
       try {
         await load('sets/', 'extensions')
         const known = new Set(o.knownSets.map((c) => c.toUpperCase()))
-        const fresh = (JSON.parse((await host.eval(setCodesJs(player))) ?? '[]') as string[])
+        listed = (JSON.parse((await host.eval(setCodesJs(player))) ?? '[]') as string[])
           .filter((c) => /^[A-Za-z0-9-]+$/.test(c) && !known.has(c.toUpperCase()))
-        codes = [...fresh, ...codes.filter((c) => !fresh.includes(c))]
       } catch (e) {
         if (e instanceof PzCancelled) throw e
-        // liste illisible : on lit seulement les extensions choisies
+        // liste illisible : on essaie seulement l'extension suivante
       }
+      // la liste du profil peut ne pas encore montrer l'extension du jour : on essaie aussi la suivante (C1 → C2)
+      const fresh = [...new Set([...listed, ...nextSetCodes(o.knownSets)])]
+      codes = [...fresh, ...codes.filter((c) => !fresh.includes(c))]
     }
     const total = subs.length + codes.length
     let done = 0

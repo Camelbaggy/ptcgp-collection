@@ -1,7 +1,7 @@
 import { JSDOM } from 'jsdom'
 import { describe, expect, it } from 'vitest'
 import { inflatePzPayload, parsePzPayload, pzPayloadHtml } from '../importers/pzCollection'
-import { PzCancelled, runPzSync, type PzHost, type PzProgress } from './run'
+import { nextSetCodes, PzCancelled, runPzSync, type PzHost, type PzProgress } from './run'
 
 // Pages synthétiques : même structure que Pokémon-Zone, aucun extrait réel.
 const FILL = '<p>' + 'texte de remplissage '.repeat(20) + '</p>'
@@ -162,4 +162,12 @@ describe('runPzSync', () => {
     const b64 = btoa(String.fromCharCode(...z)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
     expect(await inflatePzPayload(b64)).toBe(json)
   }, 20000)
+})
+
+describe('nextSetCodes', () => {
+  it('propose l\'extension suivante de la dernière série', () => {
+    expect(nextSetCodes(['A1', 'A4b', 'B4', 'B4b', 'C1', 'PROMO-C', 'SP1'])).toEqual(['C2'])
+    expect(nextSetCodes(['C1', 'C2'])).toEqual(['C3'])
+    expect(nextSetCodes(['PROMO-A'])).toEqual([])
+  })
 })
