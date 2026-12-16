@@ -68,7 +68,18 @@ const join = (n) => (/^https?:/.test(BASE) ? `${BASE}/${n}` : resolve(BASE, n))
 const [pubSets, pubCards, pullRates] = await Promise.all([
   getJson(join('sets.json')), getJson(join('cards.extra.json')), getJson(join('pullRates.json'), { optional: true }),
 ])
-const sets = Object.values(pubSets).flat()
+const known = new Set(ref.sets.map((x) => x.id))
+// Nouvelle extension encore incomplète dans cards.extra.json (la base est remplie en plusieurs fois le
+// jour de la sortie) : attendue, sinon elle remplacerait l'extension provisoire par quelques cartes.
+const incomplete = []
+const sets = Object.values(pubSets).flat().filter((x) => {
+  if (known.has(x.code) || !x.count) return true
+  const n = pubCards.filter((c) => c.set === x.code).length
+  if (n >= x.count) return true
+  incomplete.push(`${x.code} (${n} / ${x.count} cartes)`)
+  return false
+})
+if (incomplete.length) console.log(`Extension(s) incomplète(s), attendue(s) : ${incomplete.join(', ')}`)
 
 // French names (TCGdex): only reachable from CI; absence is only a warning.
 const french = {}
@@ -80,6 +91,17 @@ if (!noTcgdex) {
     french[id] = { name: j.name, cards: frenchNamesFromTcgdex(j) }
   }
 }
+
+// Noms français recopiés de Poképédia le jour de la sortie (public/data/provisional.json) : comblent
+// les cartes que TCGdex n'a pas encore traduites (il renvoie alors le nom anglais) ; prioritaires.
+try {
+  const prov = JSON.parse(await readFile(file('provisional.json'), 'utf8'))
+  for (const ps of prov.sets ?? []) {
+    const fr = (french[ps.id] ??= { name: ps.name, cards: new Map() })
+    fr.name ||= ps.name
+    for (const pc of prov.cards ?? []) if (pc.id.startsWith(ps.id + '-')) fr.cards.set(pc.number, pc.name)
+  }
+} catch { /* pas de données provisoires */ }
 
 const res = mergePublicData(ref, { sets, cards: pubCards, pullRates: pullRates ?? undefined, french })
 if (tcgdexDown) res.report.warnings.push('TCGdex injoignable : noms français non récupérés (relancé automatiquement au prochain passage).')

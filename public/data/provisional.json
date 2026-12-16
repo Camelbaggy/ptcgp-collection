@@ -215,7 +215,7 @@
   {
    "id": "C2-30",
    "number": 30,
-   "name": "Raichu <small>d'Alola</small>",
+   "name": "Raichu d'Alola",
    "rarity": "D3",
    "type": "Électrique"
   },
@@ -488,14 +488,14 @@
   {
    "id": "C2-69",
    "number": 69,
-   "name": "Miaouss <small>de Galar</small>",
+   "name": "Miaouss de Galar",
    "rarity": "D1",
    "type": "Métal"
   },
   {
    "id": "C2-70",
    "number": 70,
-   "name": "Berserkatt <small>de Galar</small>",
+   "name": "Berserkatt de Galar",
    "rarity": "D4",
    "type": "Métal"
   },
@@ -733,7 +733,7 @@
   {
    "id": "C2-104",
    "number": 104,
-   "name": "Berserkatt <small>de Galar</small>",
+   "name": "Berserkatt de Galar",
    "rarity": "E2",
    "type": "Métal"
   },
@@ -796,7 +796,7 @@
   {
    "id": "C2-113",
    "number": 113,
-   "name": "Berserkatt <small>de Galar</small>",
+   "name": "Berserkatt de Galar",
    "rarity": "E2",
    "type": "Métal"
   },
@@ -810,7 +810,7 @@
   {
    "id": "C2-115",
    "number": 115,
-   "name": "Raichu <small>d'Alola</small>",
+   "name": "Raichu d'Alola",
    "rarity": "E3",
    "type": "Électrique"
   },
@@ -894,7 +894,7 @@
   {
    "id": "C2-127",
    "number": 127,
-   "name": "Noadkoko <small>d'Alola</small>",
+   "name": "Noadkoko d'Alola",
    "rarity": "S2",
    "type": "Plante"
   },
