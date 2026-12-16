@@ -16,6 +16,8 @@ export interface PzCardRow {
   entityKind?: 'PK' | 'TR'
   entityId?: number
   rarity?: Rarity
+  /** Image sur le CDN de Pokémon-Zone, relative à `game-assets/` (extension provisoire seulement) */
+  image?: string
 }
 
 export interface PzCollectionPage {
@@ -74,6 +76,9 @@ function rowFromParts(href: string, count: number, name: string, img: string, ra
   if (!link) return null
   const ent = /\bc(PK|TR)_\d+_(\d+)_\d+_[^"/]*?_([A-Z]+)(?:\.[0-9a-f]{6,})?\.(?:webp|png|jpe?g)/.exec(img)
   const rar = rarityCode || ent?.[3]
+  // le favori et la synchro n'envoient que le nom du fichier, rangé dans `CardPreviews/` (même composant que les souhaits)
+  const asset = /game-assets\/([A-Za-z0-9_./-]+\.(?:webp|png|jpe?g))/.exec(img)?.[1]
+    ?? (/^c(?:PK|TR)_[A-Za-z0-9_.-]+\.(?:webp|png|jpe?g)$/.test(img) ? `CardPreviews/${img}` : undefined)
   return {
     slug: link[1].toLowerCase(),
     number: Number(link[2]),
@@ -81,6 +86,7 @@ function rowFromParts(href: string, count: number, name: string, img: string, ra
     nameEn: name.trim(),
     ...(ent ? { entityKind: ent[1] as 'PK' | 'TR', entityId: Number(ent[2]) } : {}),
     ...(rar && PZ_RARITY[rar] ? { rarity: PZ_RARITY[rar] } : {}),
+    ...(asset && !asset.includes('..') ? { image: asset } : {}),
   }
 }
 

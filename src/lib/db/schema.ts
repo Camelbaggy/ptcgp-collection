@@ -67,6 +67,7 @@ export { REMOTE_BASE } from '../native/platform'
 
 /** URL de l'image d'une carte (chemin relatif à public/). */
 export function cardImageUrl(c: Pick<Card, 'id' | 'setId' | 'image'>): string {
+  if (c.image && /^https:\/\//.test(c.image)) return c.image // extension provisoire : image de Pokémon-Zone
   const rel = c.image && c.image.length ? c.image : `cards/${c.setId}/${c.id}.webp`
   return ASSET_BASE + rel.replace(/^\/+/, '').replace(/^public\//, '')
 }

@@ -91,8 +91,8 @@ describe('favori Pokémon-Zone', () => {
     expect(p.hasMore).toBe(false)
     expect(p.playerId).toBe('6978334344383017')
     expect(p.rows).toEqual([
-      { slug: 'b4b', number: 1, count: 22, nameEn: 'Bulbasaur', entityKind: 'PK', entityId: 13070, rarity: 'D1' },
-      { slug: 'b4b', number: 237, count: 0, nameEn: 'Bulbasaur', entityKind: 'PK', entityId: 13070, rarity: 'D1' },
+      { slug: 'b4b', number: 1, count: 22, nameEn: 'Bulbasaur', entityKind: 'PK', entityId: 13070, rarity: 'D1', image: 'CardPreviews/cPK_10_013070_00_FUSHIGIDANE_C.c1723df7.webp' },
+      { slug: 'b4b', number: 237, count: 0, nameEn: 'Bulbasaur', entityKind: 'PK', entityId: 13070, rarity: 'D1', image: 'CardPreviews/cPK_10_013070_01_FUSHIGIDANE_C.webp' },
     ])
     expect(parsePzPayload('pas du json')).toBeNull()
     expect(parsePzPayload(JSON.stringify({ v: 3, rows: [] }))).toBeNull()
