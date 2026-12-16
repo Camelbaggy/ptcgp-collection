@@ -68791,5 +68791,145 @@
   "entityKind": "PK",
   "entityId": 23770,
   "type": "Métal"
+ },
+ {
+  "id": "P-C-14",
+  "setId": "P-C",
+  "number": 14,
+  "name": "Aéromite",
+  "rarity": "P",
+  "boosterIds": [
+   "P-C-Promo"
+  ],
+  "image": "",
+  "nameEn": "Venomoth",
+  "entityKind": "PK",
+  "entityId": 23000
+ },
+ {
+  "id": "P-C-15",
+  "setId": "P-C",
+  "number": 15,
+  "name": "Chétiflor",
+  "rarity": "P",
+  "boosterIds": [
+   "P-C-Promo"
+  ],
+  "image": "",
+  "nameEn": "Bellsprout",
+  "entityKind": "PK",
+  "entityId": 23010
+ },
+ {
+  "id": "P-C-16",
+  "setId": "P-C",
+  "number": 16,
+  "name": "Boustiflor",
+  "rarity": "P",
+  "boosterIds": [
+   "P-C-Promo"
+  ],
+  "image": "",
+  "nameEn": "Weepinbell",
+  "entityKind": "PK",
+  "entityId": 23020
+ },
+ {
+  "id": "P-C-17",
+  "setId": "P-C",
+  "number": 17,
+  "name": "Méga-Empiflor",
+  "rarity": "P",
+  "boosterIds": [
+   "P-C-Promo"
+  ],
+  "image": "",
+  "nameEn": "Mega Victreebel",
+  "entityKind": "PK",
+  "entityId": 23030
+ },
+ {
+  "id": "P-C-18",
+  "setId": "P-C",
+  "number": 18,
+  "name": "Scarhino",
+  "rarity": "P",
+  "boosterIds": [
+   "P-C-Promo"
+  ],
+  "image": "",
+  "nameEn": "Heracross",
+  "entityKind": "PK",
+  "entityId": 23040
+ },
+ {
+  "id": "P-C-19",
+  "setId": "P-C",
+  "number": 19,
+  "name": "Pyrax",
+  "rarity": "P",
+  "boosterIds": [
+   "P-C-Promo"
+  ],
+  "image": "",
+  "nameEn": "Volcarona",
+  "entityKind": "PK",
+  "entityId": 23050
+ },
+ {
+  "id": "P-C-21",
+  "setId": "P-C",
+  "number": 21,
+  "name": "Frison",
+  "rarity": "P",
+  "boosterIds": [
+   "P-C-Promo"
+  ],
+  "image": "",
+  "nameEn": "Bouffalant",
+  "entityKind": "PK",
+  "entityId": 23070
+ },
+ {
+  "id": "P-C-22",
+  "setId": "P-C",
+  "number": 22,
+  "name": "Gourmelet",
+  "rarity": "P",
+  "boosterIds": [
+   "P-C-Promo"
+  ],
+  "image": "",
+  "nameEn": "Lechonk",
+  "entityKind": "PK",
+  "entityId": 23080
+ },
+ {
+  "id": "P-C-23",
+  "setId": "P-C",
+  "number": 23,
+  "name": "Goyah",
+  "rarity": "P",
+  "boosterIds": [
+   "P-C-Promo"
+  ],
+  "image": "",
+  "nameEn": "Alder",
+  "entityKind": "TR",
+  "entityId": 1800
+ },
+ {
+  "id": "P-C-24",
+  "setId": "P-C",
+  "number": 24,
+  "name": "Togepi",
+  "rarity": "P",
+  "boosterIds": [
+   "P-C-Promo"
+  ],
+  "image": "",
+  "nameEn": "Togepi",
+  "entityKind": "PK",
+  "entityId": 22960
  }
 ]
