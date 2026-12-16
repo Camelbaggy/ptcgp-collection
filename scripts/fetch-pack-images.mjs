@@ -52,6 +52,7 @@ export const PACKS = {
   'B4b-Unique': 'booster-de-luxe-mega/boosters/booster-de-luxe-mega.png',
   'C1-Mewtwo': 'fusion-double/boosters/fusion-double-mega-mewtwo-x.png',
   'C1-Pikachu': 'fusion-double/boosters/fusion-double-pikachu.png',
+  'C2-Unique': 'legende-des-oceans-d-argent/boosters/legende-des-oceans-d-argent.png',
   'SP1-Unique': 'sp1/boosters/sp-premiers-partenaires.png',
 }
 

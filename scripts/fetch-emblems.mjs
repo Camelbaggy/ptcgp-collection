@@ -34,6 +34,7 @@ export const EMBLEMS = {
   'B3-Unique': 'megalucarioemblem.png', 'B3a-Unique': 'koraidon&miraidonemblem.png', 'B3b-Unique': 'sylveonemblem.png',
   'B4-Unique': 'megarayquazaemblem.png', 'B4a-Unique': 'teamrocketemblem.png', 'B4b-Unique': 'megacharizardxemblem.png',
   'C1-Mewtwo': 'megamewtwoxemblem.png', 'C1-Pikachu': 'pikachuver.6emblem.png',
+  'C2-Unique': 'lugiaver.2emblem.png',
 }
 
 export const PACK_KEYWORD = {
