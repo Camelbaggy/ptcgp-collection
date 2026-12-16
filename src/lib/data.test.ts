@@ -10,7 +10,7 @@ const sets = read<CardSet[]>('sets.json')
 const boosters = read<Booster[]>('boosters.json')
 
 /** Mission rewards, never sold in a booster (checked against the community dataset: no `packs`). */
-const NOT_IN_BOOSTER = ['A1-283', 'C1-152', 'C1-183', 'C1-185']
+const NOT_IN_BOOSTER = ['A1-283', 'C1-152', 'C1-183', 'C1-185', 'C2-99', 'C2-116']
 
 describe('données livrées : cartes', () => {
   it('identifiants uniques, extension connue, boosters connus', () => {

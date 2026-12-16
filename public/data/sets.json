@@ -138,33 +138,33 @@
   "nameEn": "Dual Fusion"
  },
  {
+  "id": "C2",
+  "name": "Légende des Océans d'Argent",
+  "nameEn": "Legend of the Silver Ocean",
+  "order": 24,
+  "releaseDate": "2026-12-16"
+ },
+ {
   "id": "P-A",
   "name": "Promo-A",
-  "order": 24,
+  "order": 25,
   "nameEn": "Promo-A"
  },
  {
   "id": "P-B",
   "name": "Promo-B",
-  "order": 25,
+  "order": 26,
   "nameEn": "Promo-B"
  },
  {
   "id": "P-C",
   "name": "Promo-C",
-  "order": 26,
+  "order": 27,
   "nameEn": "Promo-C"
  },
  {
   "id": "SP1",
   "name": "SP1",
-  "order": 27
- },
- {
-  "id": "C2",
-  "name": "Légende des Océans d'Argent",
-  "nameEn": "Legend of the Silver Ocean",
-  "order": 28,
-  "releaseDate": "2026-12-16"
+  "order": 28
  }
 ]

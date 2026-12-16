@@ -250,7 +250,11 @@ export function mergePublicData(ref: RefData, pub: PublicInput): UpdateResult {
     }
     const fr = pub.french?.[setId]
     const special = /^(P-|SP\d)/i.test(setId)
-    const nextOrder = Math.max(0, ...sets.map((s) => s.order)) + 1
+    // une extension normale se range avant les promos et les extensions spéciales (P-A…, SP1), qui sont décalées
+    const isSpecial = (id: string) => /^(P-|SP\d)/i.test(id)
+    const nextOrder = special
+      ? Math.max(0, ...sets.map((s) => s.order)) + 1
+      : Math.max(0, ...sets.filter((s) => !isSpecial(s.id)).map((s) => s.order)) + 1
     const setName = existing?.name ?? fr?.name ?? entry.name.fr ?? entry.name.en ?? entry.code
     const imp = fromPublicDataset(entry, pub.cards, {
       allSets: pub.sets, allCards: pub.cards, frenchNames: fr?.cards as Map<number, string> | undefined,
@@ -337,7 +341,9 @@ export function mergePublicData(ref: RefData, pub: PublicInput): UpdateResult {
       ...(entry.releaseDate ? { releaseDate: entry.releaseDate } : {}),
     }
     if (!fr?.name && !entry.name.fr && !special) report.warnings.push(`${setId} : nom français de l'extension introuvable, nom anglais utilisé.`)
+    if (!special) for (const s of sets) if (isSpecial(s.id) && s.order >= nextOrder) s.order++
     sets.push(set)
+    sets.sort((a, b) => a.order - b.order)
     slugs[setId] ??= slugify(setName)
     let ratesFrom: NewSetReport['rates'] = 'none'
     const ids = newBoosters.map((b) => b.id)

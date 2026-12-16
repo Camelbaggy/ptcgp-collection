@@ -75,6 +75,12 @@ describe('slugify', () => {
 describe('mergePublicData', () => {
   const fr = { C2: { name: "L'Île Perdue (TCGdex)", cards: new Map([[1, 'Mew'], [2, 'Celebi FR'], [3, 'Bulbizarre'], [4, 'Pikachu']]) } }
 
+  it('range une nouvelle extension avant les promos et SP1', () => {
+    const withPromo = { ...ref, sets: [...ref.sets, { id: 'P-A', name: 'Promo-A', order: 3 }, { id: 'SP1', name: 'SP1', order: 4 }] as CardSet[] }
+    const r = mergePublicData(withPromo, input({ french: fr }))
+    expect(r.data.sets.map((x) => [x.id, x.order])).toEqual([['B1', 1], ['C1', 2], ['C2', 3], ['P-A', 4], ['SP1', 5]])
+  })
+
   it('adds a new set with boosters, cards, reprint links, slug and estimated rates', () => {
     const r = mergePublicData(ref, input({ french: fr }))
     expect(r.changed).toBe(true)

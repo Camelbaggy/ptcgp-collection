@@ -68288,9 +68288,7 @@
   "number": 99,
   "name": "Argent'Aile",
   "rarity": "E1",
-  "boosterIds": [
-   "C2-Unique"
-  ],
+  "boosterIds": [],
   "image": "",
   "nameEn": "Silver Feather",
   "entityKind": "TR",
@@ -68543,9 +68541,7 @@
   "number": 116,
   "name": "Lugia",
   "rarity": "E3",
-  "boosterIds": [
-   "C2-Unique"
-  ],
+  "boosterIds": [],
   "image": "",
   "nameEn": "Lugia",
   "entityKind": "PK",
