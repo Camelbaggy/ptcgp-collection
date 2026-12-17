@@ -317,6 +317,7 @@ Routes: `/`, `/profil` (redirige vers `/stats?onglet=vie`), `/profils` (redirige
   - Collection import from a screen recording or screenshots (card recognition), with no datamining.
   - Dead code: `EventsHome.tsx`, no longer used on the home page.
 - More detail:
+  - `docs/release.md`: **step-by-step for a new expansion's release day** (sources, robot, provisional set, rates, emblem, pack image, checks). Follow it on every release.
   - `docs/journal.md`: dated history and detailed import-tool notes.
   - `docs/android.md`: Capacitor app, plugin, OTA updates, APK release.
   - `docs/legacy-logic.md`: the sheet's calculation logic.
