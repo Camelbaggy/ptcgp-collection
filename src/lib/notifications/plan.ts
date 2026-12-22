@@ -238,16 +238,20 @@ function reminderNotifs(i: PlanInput, until: number): Omit<PlannedNotif, 'id'>[]
 export const WONDER_EVERY_H = 4
 export const WONDER_MAX = 6
 
+/** Changement de jour dans le jeu : 6 h UTC (7 h à Paris en hiver, 8 h en été). */
+export const GAME_DAY_START_UTC_H = 6
+const gameDay = (ms: number) => Math.floor((ms - GAME_DAY_START_UTC_H * H) / DAY)
+
 /**
- * Début du minuteur des pioches miracles : le premier booster du dernier jour (local) où un booster a été saisi.
- * La série continue après minuit jusqu'au premier booster du jour suivant, qui la relance.
+ * Début du minuteur des pioches miracles : le premier booster du dernier jour de jeu (qui commence à 6 h UTC) où un
+ * booster a été saisi. La série continue après le changement de jour jusqu'au premier booster du jour suivant.
  */
 export function wonderAnchor(packDates: number[], now: number): number | null {
   const past = packDates.filter((t) => Number.isFinite(t) && t <= now)
   if (!past.length) return null
   const last = Math.max(...past)
-  const day = dayIndex(last)
-  return Math.min(...past.filter((t) => dayIndex(t) === day))
+  const day = gameDay(last)
+  return Math.min(...past.filter((t) => gameDay(t) === day))
 }
 
 const isNight = (at: number) => { const h = new Date(at).getHours(); return h >= QUIET_START || h < QUIET_END }
