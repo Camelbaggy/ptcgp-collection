@@ -125,7 +125,7 @@ export default function NotificationsCard() {
         </div>
       )}
       <Switch on={s.wonder.on} onChange={(on) => save({ ...s, wonder: { ...s.wonder, on } })}
-        title="Nouvelles pioches miracles" desc="Toutes les 4 h après ton premier booster du jour." />
+        title="Nouvelles pioches miracles" desc="Toutes les 4 h après ton premier booster du jour de jeu." />
       {s.wonder.on && (
         <div className="notif-sub">
           <div className="chips">

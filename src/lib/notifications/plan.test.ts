@@ -145,6 +145,10 @@ describe('pioches miracles', () => {
     expect(wonderAnchor(packs, NOW)).toBe(packs[0])
     expect(wonderAnchor([], NOW)).toBeNull()
     expect(wonderAnchor([NOW + H], NOW)).toBeNull()
+    // le jour du jeu change à 7 h (Paris, hiver) : un booster à 2 h compte pour la veille
+    const night = Date.parse('2026-11-10T01:00:00Z'), morning = Date.parse('2026-11-10T07:30:00Z')
+    expect(wonderAnchor([Date.parse('2026-11-09T20:00:00Z'), night], NOW)).toBe(Date.parse('2026-11-09T20:00:00Z'))
+    expect(wonderAnchor([night, morning, NOW], NOW)).toBe(morning)
   })
   it('is off by default and normalised', () => {
     expect(DEFAULT_NOTIF_SETTINGS.wonder.on).toBe(false)
