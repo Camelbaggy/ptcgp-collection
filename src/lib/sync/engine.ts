@@ -47,14 +47,19 @@ const doneListeners = new Set<() => void>()
 /** Appelé après chaque synchro réussie (ex. : republier le code d'échange entre amis). */
 export const onSyncDone = (l: () => void) => { doneListeners.add(l); return () => { doneListeners.delete(l) } }
 
+const plural = (n: number, one: string, many: string) => `${n} ${n > 1 ? many : one}`
+
+/**
+ * Message affiché après une synchro : seulement ce que tu as fait sur un autre appareil (cartes, historique, souhaits).
+ * Le reste (évènements, instantanés Pokémon-Zone, extensions ajoutées à la main) arrive sans message.
+ */
 export function summarize(s: SyncStats): string | null {
-  if (!s.total) return null
   const parts: string[] = []
-  if (s.owned) parts.push(`${s.owned} carte${s.owned > 1 ? 's' : ''} mise${s.owned > 1 ? 's' : ''} à jour`)
-  if (s.rebased) parts.push(`${s.rebased} quantité${s.rebased > 1 ? 's' : ''} recalculée${s.rebased > 1 ? 's' : ''} sans perte`)
-  if (s.history) parts.push(`${s.history} évènement${s.history > 1 ? 's' : ''}`)
-  if (s.other) parts.push(`${s.other} autre${s.other > 1 ? 's' : ''} élément${s.other > 1 ? 's' : ''}`)
-  return `Synchronisé : ${parts.join(', ')}`
+  if (s.owned) parts.push(plural(s.owned, 'carte', 'cartes'))
+  if (s.history) parts.push(plural(s.history, "entrée d'historique", "entrées d'historique"))
+  if (s.wishlist) parts.push(plural(s.wishlist, 'souhait', 'souhaits'))
+  if (!parts.length) return null
+  return `Reçu par la synchro : ${parts.join(', ')}`
 }
 
 let running: Promise<void> | null = null
@@ -66,13 +71,13 @@ async function getToken(interactive: boolean): Promise<string> {
 
 async function runOnce(interactive: boolean): Promise<SyncStats> {
   let token = await getToken(interactive)
-  const total: SyncStats = { owned: 0, history: 0, other: 0, total: 0, toUpload: false, rebased: 0 }
+  const total: SyncStats = { owned: 0, history: 0, wishlist: 0, other: 0, total: 0, toUpload: false, rebased: 0 }
   for (let attempt = 0; attempt < 4; attempt++) {
     try {
       const meta = await findFile(token)
       const remote = meta ? await downloadFile(token, meta.id) : null
       const { result, stats } = await mergeIntoLocal(remote)
-      total.owned += stats.owned; total.rebased += stats.rebased; total.history += stats.history; total.other += stats.other; total.total += stats.total
+      total.owned += stats.owned; total.rebased += stats.rebased; total.history += stats.history; total.wishlist += stats.wishlist; total.other += stats.other; total.total += stats.total
       if (stats.toUpload) {
         const { id, name, color, icon } = activeProfile()
         const out = { ...result.merged, profile: { id, name, color, ...(icon ? { icon } : {}) } }

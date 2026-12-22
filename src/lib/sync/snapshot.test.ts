@@ -186,6 +186,22 @@ describe('mergeIntoLocal', () => {
     expect((await db.cards.get('A1-1'))?.name).toBe('A1-1')
   })
 
+  it("des lignes d'une extension livrée restées sur Drive ne sont plus comptées à chaque synchro, et le fichier en est nettoyé", async () => {
+    // une ancienne version envoyait la C2 provisoire (1 extension + 132 cartes) : l'appareil ne les écrit jamais
+    await db.sets.put({ id: 'C2', name: 'Légende', nameEn: 'C2', releaseDate: '2026-12-16', order: 2 })
+    await db.meta.put({ key: 'shippedSetIds', value: ['A1', 'C2'] })
+    const base = await exportSyncSnapshot()
+    const drive: SyncSnapshot = { ...base, deviceId: 'dB', tables: { ...base.tables,
+      sets: [{ id: 'C2', name: 'C2', provisional: true, updatedAt: '2026-12-16T00:00:00Z', by: 'dB' }],
+      cards: [1, 2, 3].map((n) => ({ ...(card(`C2-${n}`, 'C2') as object), updatedAt: '2026-12-16T00:00:00Z', by: 'dB' })) } }
+    const { result, stats } = await mergeIntoLocal(drive)
+    expect(stats.total).toBe(0)
+    expect(stats.toUpload).toBe(true)
+    expect(result.merged.tables.sets).toHaveLength(0)
+    expect(result.merged.tables.cards).toHaveLength(0)
+    expect((await mergeIntoLocal(result.merged)).stats).toMatchObject({ total: 0, toUpload: false })
+  })
+
   it('une extension ajoutée à la main sur un appareil arrive sur l’autre', async () => {
     let drive!: SyncSnapshot
     await asDevice('dA', async () => {
