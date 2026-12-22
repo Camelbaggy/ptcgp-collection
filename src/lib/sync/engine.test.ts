@@ -2,6 +2,7 @@ import 'fake-indexeddb/auto'
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { fakeLocalStorage, resetDb, useDevice } from '../testUtils'
 import type { SyncSnapshot } from './merge'
+import type { SyncStats } from './snapshot'
 
 vi.stubGlobal('localStorage', fakeLocalStorage)
 fakeLocalStorage.setItem('ptcgp.sync.enabled', '1') // lu une fois, à l'import du moteur
@@ -81,11 +82,13 @@ async function enable() {
 }
 
 describe('summarize', () => {
-  it('ne dit rien quand rien n’a changé, accorde au pluriel sinon', () => {
-    expect(engine.summarize({ owned: 0, history: 0, other: 0, total: 0, toUpload: false, rebased: 0 })).toBeNull()
-    expect(engine.summarize({ owned: 1, history: 1, other: 0, total: 2, toUpload: false, rebased: 0 })).toBe('Synchronisé : 1 carte mise à jour, 1 évènement')
-    expect(engine.summarize({ owned: 3, history: 2, other: 4, total: 9, toUpload: false, rebased: 0 })).toBe('Synchronisé : 3 cartes mises à jour, 2 évènements, 4 autres éléments')
-    expect(engine.summarize({ owned: 2, history: 1, other: 0, total: 3, toUpload: true, rebased: 2 })).toBe('Synchronisé : 2 cartes mises à jour, 2 quantités recalculées sans perte, 1 évènement')
+  const st = (p: Partial<SyncStats>): SyncStats => ({ owned: 0, history: 0, wishlist: 0, other: 0, total: 0, toUpload: false, rebased: 0, ...p })
+  it('ne dit rien quand rien de visible n’a changé, accorde au pluriel sinon', () => {
+    expect(engine.summarize(st({}))).toBeNull()
+    expect(engine.summarize(st({ other: 133, total: 133 }))).toBeNull()
+    expect(engine.summarize(st({ owned: 1, history: 1, total: 2 }))).toBe("Reçu par la synchro : 1 carte, 1 entrée d'historique")
+    expect(engine.summarize(st({ owned: 3, history: 2, wishlist: 1, other: 4, total: 10 }))).toBe("Reçu par la synchro : 3 cartes, 2 entrées d'historique, 1 souhait")
+    expect(engine.summarize(st({ owned: 2, history: 1, total: 3, toUpload: true, rebased: 2 }))).toBe("Reçu par la synchro : 2 cartes, 1 entrée d'historique")
   })
 })
 
@@ -109,7 +112,7 @@ describe('moteur de synchro', () => {
     await engine.syncNow()
     off()
     expect((await dbm.db.owned.get('A1-2'))?.quantity).toBe(3)
-    expect(summaries).toEqual(['Synchronisé : 1 carte mise à jour'])
+    expect(summaries).toEqual(['Reçu par la synchro : 1 carte'])
     expect(engine.getSyncState().phase).toBe('idle')
   })
 

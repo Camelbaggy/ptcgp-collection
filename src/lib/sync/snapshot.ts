@@ -1,7 +1,7 @@
 import { db } from '../db'
 import { deviceId } from './device'
 import {
-  SYNC_TABLES, TOMBSTONE_TTL_MS, emptyTables, mergeSnapshots, rowKey, countKeys,
+  SYNC_TABLES, TOMBSTONE_TTL_MS, dropDeviceOwnedSets, emptyTables, mergeSnapshots, rowKey, countKeys,
   type MergeResult, type SyncRow, type SyncSnapshot, type SyncTable,
 } from './merge'
 
@@ -100,7 +100,7 @@ async function applyChangesInner(res: MergeResult): Promise<void> {
   }
 }
 
-export interface SyncStats { owned: number; history: number; other: number; total: number; toUpload: boolean; /** quantités recalculées depuis l'historique */ rebased: number }
+export interface SyncStats { owned: number; history: number; /** souhaits reçus */ wishlist: number; other: number; total: number; toUpload: boolean; /** quantités recalculées depuis l'historique */ rebased: number }
 
 /** Fusionne `remote` dans la base locale en une seule transaction ; renvoie le snapshot à téléverser si besoin. */
 export async function mergeIntoLocal(remote: SyncSnapshot | null): Promise<{ result: MergeResult; stats: SyncStats }> {
@@ -110,13 +110,16 @@ export async function mergeIntoLocal(remote: SyncSnapshot | null): Promise<{ res
     applying = true
     try { await db.tombstones.where('key').above('').filter((tb) => !!tb.updatedAt && tb.updatedAt < cutoff).delete() } finally { applying = false }
     const local = await buildSnapshot()
-    const result = mergeSnapshots(local, remote)
+    const skipSetIds = await shippedSetIds()
+    for (const s of await db.sets.toArray()) if (s.provisional) skipSetIds.add(s.id)
+    const result = dropDeviceOwnedSets(mergeSnapshots(local, remote), remote, skipSetIds)
     await applyChanges(result)
     const lc = result.localChanges
     const stats: SyncStats = {
       owned: lc.owned.length,
       history: lc.history.length,
-      other: countKeys(lc) - lc.owned.length - lc.history.length,
+      wishlist: lc.wishlist.length,
+      other: countKeys(lc) - lc.owned.length - lc.history.length - lc.wishlist.length,
       total: countKeys(lc),
       toUpload: remote === null || countKeys(result.remoteChanges) > 0,
       rebased: result.rebased.length,

@@ -154,6 +154,29 @@ export function mergeSnapshots(local: SyncSnapshot, remote: SyncSnapshot | null,
   return { merged: { app: 'ptcgp-sync', version: 1, deviceId: local.deviceId, updatedAt, tables }, localChanges, remoteChanges, rebased }
 }
 
+/**
+ * Retire du résultat les extensions que cet appareil ne prend jamais du fichier Drive (livrées ou provisoires)
+ * avec leurs boosters et cartes. Sinon, des lignes envoyées par une ancienne version (ex. : la C2 provisoire,
+ * 1 extension + 132 cartes) restaient sur Drive, comptées comme « reçues » à chaque synchro sans jamais être écrites.
+ * Les lignes présentes sur Drive sont marquées à réécrire, pour que le fichier en soit nettoyé.
+ */
+export function dropDeviceOwnedSets(res: MergeResult, remote: SyncSnapshot | null, skipSetIds: Set<string>): MergeResult {
+  const skip = (t: SyncTable, r: SyncRow) =>
+    (t === 'sets' && (skipSetIds.has(String(r.id)) || !!r.provisional)) ||
+    ((t === 'boosters' || t === 'cards') && skipSetIds.has(String(r.setId)))
+  const tables = { ...res.merged.tables }
+  const localChanges = { ...res.localChanges }, remoteChanges = { ...res.remoteChanges }
+  for (const t of ['sets', 'boosters', 'cards'] as const) {
+    const dropped = new Set(tables[t].filter((r) => skip(t, r)).map((r) => rowKey(t, r)))
+    if (!dropped.size) continue
+    tables[t] = tables[t].filter((r) => !dropped.has(rowKey(t, r)))
+    localChanges[t] = localChanges[t].filter((k) => !dropped.has(k))
+    const onRemote = new Set((remote?.tables[t] ?? []).map((r) => rowKey(t, r)))
+    remoteChanges[t] = [...new Set([...remoteChanges[t].filter((k) => !dropped.has(k)), ...[...dropped].filter((k) => onRemote.has(k))])]
+  }
+  return { ...res, merged: { ...res.merged, tables }, localChanges, remoteChanges }
+}
+
 export const countKeys = (c: Record<SyncTable, string[]>) => SYNC_TABLES.reduce((n, t) => n + c[t].length, 0)
 
 export function isSyncSnapshot(x: unknown): x is SyncSnapshot {
