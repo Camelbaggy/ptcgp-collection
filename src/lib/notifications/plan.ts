@@ -1,8 +1,9 @@
 /**
  * Notifications locales de l'appli Android : calcul pur de ce qu'il faut prévoir (aucun accès au plugin ni à la base).
- * Trois sortes : fin d'un évènement (regroupées par moment), sortie d'une extension, rappel de mise à jour de la collection.
+ * Quatre sortes : fin d'un évènement (regroupées par moment), sortie d'une extension, rappel de mise à jour de la collection,
+ * renouvellement des pioches miracles (toutes les 4 h après le premier booster du jour).
  * Toutes les heures sont celles du téléphone. Rien n'est envoyé entre 22 h et 7 h : une fin d'évènement qui tomberait
- * la nuit est avancée à 21 h la veille.
+ * la nuit est avancée à 21 h la veille ; un rappel de pioches miracles de nuit est sauté, sauf option « La nuit aussi ».
  */
 import type { GameEvent } from '../events/parse'
 
@@ -16,6 +17,8 @@ export interface NotifSettings {
   events: { on: boolean; when: EventLead; kinds: NotifEventKind[] }
   expansion: { on: boolean; eve: boolean }
   reminder: { on: boolean; days: ReminderDays }
+  /** Pioches miracles renouvelées : toutes les 4 h à partir du premier booster ajouté dans la journée. */
+  wonder: { on: boolean; night: boolean }
 }
 
 export const DEFAULT_NOTIF_SETTINGS: NotifSettings = {
@@ -23,6 +26,7 @@ export const DEFAULT_NOTIF_SETTINGS: NotifSettings = {
   events: { on: true, when: 'eve', kinds: ['wonderpick', 'missions'] },
   expansion: { on: true, eve: false },
   reminder: { on: true, days: 7 },
+  wonder: { on: false, night: false },
 }
 
 export const EVENT_KIND_LABEL: Record<NotifEventKind, string> = {
@@ -38,6 +42,7 @@ export function normalizeSettings(raw: unknown): NotifSettings {
   const r = (raw && typeof raw === 'object' ? raw : {}) as Partial<Record<keyof NotifSettings, unknown>>
   const o = <T extends object>(x: unknown): Partial<T> => (x && typeof x === 'object' ? x as Partial<T> : {})
   const ev = o<NotifSettings['events']>(r.events), ex = o<NotifSettings['expansion']>(r.expansion), re = o<NotifSettings['reminder']>(r.reminder)
+  const wo = o<NotifSettings['wonder']>(r.wonder)
   const kinds = Array.isArray(ev.kinds) ? ev.kinds.filter((k): k is NotifEventKind => k in EVENT_KIND_LABEL) : d.events.kinds
   return {
     enabled: r.enabled === true,
@@ -48,6 +53,7 @@ export function normalizeSettings(raw: unknown): NotifSettings {
     },
     expansion: { on: typeof ex.on === 'boolean' ? ex.on : d.expansion.on, eve: typeof ex.eve === 'boolean' ? ex.eve : d.expansion.eve },
     reminder: { on: typeof re.on === 'boolean' ? re.on : d.reminder.on, days: re.days === 3 || re.days === 7 || re.days === 14 ? re.days : d.reminder.days },
+    wonder: { on: typeof wo.on === 'boolean' ? wo.on : d.wonder.on, night: typeof wo.night === 'boolean' ? wo.night : d.wonder.night },
   }
 }
 
@@ -60,7 +66,7 @@ export function eventKind(e: GameEvent & { group?: string }): NotifEventKind | n
   return 'missions'
 }
 
-export type PlannedKind = 'event' | 'expansion' | 'reminder'
+export type PlannedKind = 'event' | 'expansion' | 'reminder' | 'wonder'
 export interface PlannedNotif {
   id: number
   /** Instant d'envoi (ms). */
@@ -83,6 +89,8 @@ export interface PlanInput {
   missing: (e: GameEvent) => number
   /** Date de la dernière saisie dans la collection (pack, échange, partage, mise à jour), null si aucune. */
   lastUpdate: number | null
+  /** Dates des boosters (et pioches miracles) saisis ces derniers jours, dans n'importe quel ordre. */
+  packDates?: number[]
 }
 
 const H = 3600000, DAY = 24 * H
@@ -226,11 +234,47 @@ function reminderNotifs(i: PlanInput, until: number): Omit<PlannedNotif, 'id'>[]
   }]
 }
 
+/** Délai de renouvellement des pioches miracles dans le jeu, et nombre de rappels au plus après le premier booster du jour. */
+export const WONDER_EVERY_H = 4
+export const WONDER_MAX = 6
+
+/**
+ * Début du minuteur des pioches miracles : le premier booster du dernier jour (local) où un booster a été saisi.
+ * La série continue après minuit jusqu'au premier booster du jour suivant, qui la relance.
+ */
+export function wonderAnchor(packDates: number[], now: number): number | null {
+  const past = packDates.filter((t) => Number.isFinite(t) && t <= now)
+  if (!past.length) return null
+  const last = Math.max(...past)
+  const day = dayIndex(last)
+  return Math.min(...past.filter((t) => dayIndex(t) === day))
+}
+
+const isNight = (at: number) => { const h = new Date(at).getHours(); return h >= QUIET_START || h < QUIET_END }
+
+function wonderNotifs(i: PlanInput, until: number): Omit<PlannedNotif, 'id'>[] {
+  const s = i.settings.wonder
+  if (!s.on) return []
+  const anchor = wonderAnchor(i.packDates ?? [], i.now)
+  if (anchor == null) return []
+  const out: Omit<PlannedNotif, 'id'>[] = []
+  for (let k = 1; k <= WONDER_MAX; k++) {
+    const at = anchor + k * WONDER_EVERY_H * H
+    if (at <= i.now || at > until || (!s.night && isNight(at))) continue
+    out.push({
+      at, kind: 'wonder', route: '#/ajout?onglet=pioche',
+      title: 'Nouvelles pioches miracles',
+      body: 'La liste vient de se renouveler dans le jeu : va voir s’il y a une carte qui te manque.',
+    })
+  }
+  return out
+}
+
 /** Toutes les notifications à prévoir, triées par date, numérotées à partir de 1. */
 export function planNotifications(i: PlanInput): PlannedNotif[] {
   if (!i.settings.enabled) return []
   const until = i.now + HORIZON_DAYS * DAY
-  return [...eventEndNotifs(i, until), ...expansionNotifs(i, until), ...reminderNotifs(i, until)]
+  return [...eventEndNotifs(i, until), ...expansionNotifs(i, until), ...reminderNotifs(i, until), ...wonderNotifs(i, until)]
     .sort((a, b) => a.at - b.at)
     .slice(0, MAX_NOTIFS)
     .map((n, k) => ({ ...n, id: k + 1 }))

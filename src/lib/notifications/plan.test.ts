@@ -2,7 +2,7 @@ import { beforeAll, describe, expect, it } from 'vitest'
 import type { GameEvent } from '../events/parse'
 import {
   avoidNight, DEFAULT_NOTIF_SETTINGS, eventKind, hourLabel, nextReminderAt, normalizeSettings, planNotifications,
-  relDay, type NotifSettings, type PlanInput,
+  relDay, wonderAnchor, type NotifSettings, type PlanInput,
 } from './plan'
 
 beforeAll(() => { process.env.TZ = 'Europe/Paris' })
@@ -131,5 +131,38 @@ describe('planNotifications', () => {
     const out = planNotifications(input({ events: many }))
     expect(out.length).toBeLessThanOrEqual(40)
     expect(out.map((n) => n.id)).toEqual(out.map((_, k) => k + 1))
+  })
+})
+
+describe('pioches miracles', () => {
+  const W: NotifSettings = { ...ON, events: { ...ON.events, on: false }, expansion: { ...ON.expansion, on: false }, reminder: { ...ON.reminder, on: false }, wonder: { on: true, night: false } }
+  // premier booster du jour à 9 h, un autre à 10 h 30 (Paris)
+  const packs = [Date.parse('2026-11-10T08:00:00Z'), Date.parse('2026-11-10T09:30:00Z'), Date.parse('2026-11-09T18:00:00Z')]
+  const hours = (l: { at: number }[]) => l.map((n) => new Date(n.at).toISOString())
+
+  it('anchors on the first pack of the latest day', () => {
+    expect(wonderAnchor(packs.slice(2), NOW)).toBe(packs[2]) // aucun booster aujourd’hui : la série d’hier continue
+    expect(wonderAnchor(packs, NOW)).toBe(packs[0])
+    expect(wonderAnchor([], NOW)).toBeNull()
+    expect(wonderAnchor([NOW + H], NOW)).toBeNull()
+  })
+  it('is off by default and normalised', () => {
+    expect(DEFAULT_NOTIF_SETTINGS.wonder.on).toBe(false)
+    expect(normalizeSettings({ wonder: { on: true } }).wonder).toEqual({ on: true, night: false })
+  })
+  it('reminds every 4 h after the first pack, skipping the night', () => {
+    const l = planNotifications(input({ settings: W, packDates: packs }))
+    // il est 12 h : 13 h, 17 h, 21 h ; 1 h et 5 h sautées ; 9 h le lendemain = 24 h, dernière
+    expect(hours(l)).toEqual(['2026-11-10T12:00:00.000Z', '2026-11-10T16:00:00.000Z', '2026-11-10T20:00:00.000Z', '2026-11-11T08:00:00.000Z'])
+    expect(l[0].kind).toBe('wonder')
+    expect(l[0].route).toBe('#/ajout?onglet=pioche')
+  })
+  it('keeps night reminders when asked', () => {
+    const l = planNotifications(input({ settings: { ...W, wonder: { on: true, night: true } }, packDates: packs }))
+    expect(l).toHaveLength(6)
+  })
+  it('does nothing without a pack or when off', () => {
+    expect(planNotifications(input({ settings: W }))).toEqual([])
+    expect(planNotifications(input({ settings: { ...W, wonder: { on: false, night: false } }, packDates: packs }))).toEqual([])
   })
 })

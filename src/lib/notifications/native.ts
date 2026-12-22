@@ -31,9 +31,10 @@ async function loadReleases(): Promise<GameEvent[]> {
 
 /** Données nécessaires au calcul, lues dans la base locale (et `releases.json`). */
 export async function loadPlanInput(now = Date.now()): Promise<PlanInput> {
-  const [imported, releases, sets, cards, owned, last] = await Promise.all([
+  const since = new Date(now - 2 * 86400000).toISOString()
+  const [imported, releases, sets, cards, owned, last, recent] = await Promise.all([
     db.importedEvents.toArray(), loadReleases(), db.sets.toArray(), db.cards.toArray(), db.owned.toArray(),
-    db.history.orderBy('date').last(),
+    db.history.orderBy('date').last(), db.history.where('date').aboveOrEqual(since).toArray(),
   ])
   const ctx = { sets, cards }
   const qty = new Map(owned.map((o) => [o.cardId, o.quantity]))
@@ -45,6 +46,7 @@ export async function loadPlanInput(now = Date.now()): Promise<PlanInput> {
     label: (e) => (e.type === 'expansion' ? e.name : translateEventName(e.name, ctx)),
     missing: (e) => (e.cardIds ?? []).filter((id) => (qty.get(id) ?? 0) === 0).length,
     lastUpdate: Number.isFinite(lastUpdate) ? lastUpdate : null,
+    packDates: recent.filter((h) => h.kind === 'pack').map((h) => Date.parse(h.date)),
   }
 }
 
@@ -68,7 +70,7 @@ export async function requestNotifPermission(): Promise<boolean> {
 let channelReady = false
 async function ensureChannel(): Promise<void> {
   if (channelReady) return
-  await LocalNotifications.createChannel({ id: CHANNEL, name: 'Rappels', description: 'Fins d’évènements, nouvelles extensions et rappels de mise à jour', importance: 3 })
+  await LocalNotifications.createChannel({ id: CHANNEL, name: 'Rappels', description: 'Fins d’évènements, nouvelles extensions, pioches miracles et rappels de mise à jour', importance: 3 })
   channelReady = true
 }
 
