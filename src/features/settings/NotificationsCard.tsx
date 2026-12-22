@@ -77,14 +77,14 @@ export default function NotificationsCard() {
     return (
       <Fold id="notif" icon="bell" color="var(--orange)" title="Notifications" className="notif-card"
         summary={s.enabled && perm === 'denied' ? 'Bloquées par Android' : 'Désactivées'}>
-        <p className="muted">Reçois un mot la veille de la fin d’un évènement, le jour de sortie d’une extension, et un rappel quand ta collection n’a pas été mise à jour depuis un moment. Tout est prévu sur ton téléphone, rien ne passe par Internet.</p>
+        <p className="muted">Reçois un mot la veille de la fin d’un évènement, le jour de sortie d’une extension, quand les pioches miracles se renouvellent, et un rappel quand ta collection n’a pas été mise à jour depuis un moment. Tout est prévu sur ton téléphone, rien ne passe par Internet.</p>
         {s.enabled && perm === 'denied' && <p className="warn">Android bloque les notifications de l’Holothèque : autorise-les dans les réglages du téléphone (Applications › Holothèque › Notifications).</p>}
         <button className="btn primary" onClick={() => { void enable() }}><Icon name="bell" />Activer les notifications</button>
       </Fold>
     )
   }
 
-  const active = [s.events.on && 'fins d’évènement', s.expansion.on && 'extensions', s.reminder.on && 'rappel'].filter(Boolean).join(', ')
+  const active = [s.events.on && 'fins d’évènement', s.expansion.on && 'extensions', s.reminder.on && 'rappel', s.wonder.on && 'pioches miracles'].filter(Boolean).join(', ')
   const summary = `${active ? `Activées : ${active}` : 'Aucune catégorie active'}${plan?.length ? ` · ${plan.length} prévue${plan.length > 1 ? 's' : ''}` : ''}`
   return (
     <Fold id="notif" icon="bell" color="var(--orange)" title="Notifications" className="notif-card" summary={summary}>
@@ -121,6 +121,16 @@ export default function NotificationsCard() {
           <span className="notif-lbl" id="nt-days">Après</span>
           <div className="chips" role="group" aria-labelledby="nt-days">
             {([3, 7, 14] as const).map((d) => <Chip key={d} on={s.reminder.days === d} onClick={() => save({ ...s, reminder: { ...s.reminder, days: d } })}>{d} jours</Chip>)}
+          </div>
+        </div>
+      )}
+      <Switch on={s.wonder.on} onChange={(on) => save({ ...s, wonder: { ...s.wonder, on } })}
+        title="Nouvelles pioches miracles" desc="Toutes les 4 h après ton premier booster du jour." />
+      {s.wonder.on && (
+        <div className="notif-sub">
+          <div className="chips">
+            <Chip on={!s.wonder.night} onClick={() => save({ ...s, wonder: { ...s.wonder, night: false } })}>Pas la nuit</Chip>
+            <Chip on={s.wonder.night} onClick={() => save({ ...s, wonder: { ...s.wonder, night: true } })}>La nuit aussi</Chip>
           </div>
         </div>
       )}
