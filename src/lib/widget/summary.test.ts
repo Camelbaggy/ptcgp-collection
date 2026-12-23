@@ -21,6 +21,8 @@ describe('widgetSummary', () => {
     expect(s.total).toBe(5)
     expect(s.pct).toBeCloseTo(0.2)
     expect(s.pct2).toBeCloseTo(0.2)
+    expect(s.pctGold).toBe(0)
+    expect(widgetSummary(cards, boosters, rates, ownedMap([{ cardId: 'a', quantity: 10 }]), img).pctGold).toBeGreaterThan(0)
     expect(s.boosters.map((b) => b.id)).toEqual(['B2', 'B1'])
     expect(s.boosters[0]).toMatchObject({ label: 'S · Deux', missing: 2, total: 2, image: 'https://x/B2.webp' })
     expect(s.boosters[0].pNew).toBeGreaterThan(s.boosters[1].pNew)
