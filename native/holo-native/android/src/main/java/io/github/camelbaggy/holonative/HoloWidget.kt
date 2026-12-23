@@ -23,7 +23,7 @@ import org.json.JSONObject
  * - `HoloWidget` (4 × 2, maquette B) : %, barre, booster à ouvrir en premier, bouton « Ajouter un pack » ;
  * - `HoloWidgetCollection` (2 × 2, maquette A) : anneau de complétion ;
  * - `HoloWidgetBooster` (2 × 2, maquette A) : booster à ouvrir en premier ;
- * - `HoloWidgetLarge` (4 × 3, maquette C) : %, % avec 2e copie et les 3 meilleurs boosters ;
+ * - `HoloWidgetLarge` (4 × 3, maquette C) : %, % de doublons et de cadres dorés et les 3 meilleurs boosters ;
  * - `HoloWidgetDash` (pleine page, 2026-12, maquette A « Tableau de bord ») : compteurs, extensions, boosters, évènement.
  */
 abstract class HoloWidgetBase : AppWidgetProvider() {
@@ -151,7 +151,7 @@ class HoloWidgetBooster : HoloWidgetBase() {
     }
 }
 
-/** Maquette C : %, % avec 2e copie et les 3 meilleurs boosters. */
+/** Maquette C : %, % de doublons et de cadres dorés et les 3 meilleurs boosters. */
 class HoloWidgetLarge : HoloWidgetBase() {
     private val rows = listOf(
         intArrayOf(R.id.holo_w_row1, R.id.holo_w_row1_pack, R.id.holo_w_row1_label, R.id.holo_w_row1_pct),
@@ -177,7 +177,8 @@ class HoloWidgetLarge : HoloWidgetBase() {
         v.setTextViewText(
             R.id.holo_w_sub,
             (if (missing > 0) "${WidgetData.int(missing)} à trouver" else "Collection complète !") +
-                " · ${String.format(WidgetData.fr, "%.0f", s.optDouble("pct2") * 100)} % avec 2e copie",
+                " · ${String.format(WidgetData.fr, "%.0f", s.optDouble("pct2") * 100)} % doublons" +
+                (if (s.has("pctGold")) " · ${String.format(WidgetData.fr, "%.0f", s.optDouble("pctGold") * 100)} % dorés" else ""),
         )
         for ((i, r) in rows.withIndex()) {
             val b = best(s, i)
@@ -240,7 +241,8 @@ class HoloWidgetDash : HoloWidgetBase() {
         v.setTextViewText(
             R.id.holo_w_sub,
             (if (missing > 0) "${WidgetData.int(missing)} à trouver" else "Collection complète !") +
-                " · ${String.format(WidgetData.fr, "%.0f", s.optDouble("pct2") * 100)} % avec 2e copie",
+                " · ${String.format(WidgetData.fr, "%.0f", s.optDouble("pct2") * 100)} % doublons" +
+                (if (s.has("pctGold")) " · ${String.format(WidgetData.fr, "%.0f", s.optDouble("pctGold") * 100)} % dorés" else ""),
         )
 
         // Chaque partie ouvre sa page (demande de Nicolas, 2026-12-11) : le reste du widget ouvre l'accueil.

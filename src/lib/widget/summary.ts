@@ -3,7 +3,7 @@
  * à ouvrir en premier, calculés exactement comme l'accueil (`collectionTotals`, tri par `legacyNew`).
  * Pur : le natif ne fait qu'afficher ce que l'appli lui envoie.
  */
-import { RARITY_LABEL, analyzeBooster, collectionTotals, packHitProbability, shareOffers, tradeOffers, type OwnedMap } from '../calc'
+import { RARITY_LABEL, analyzeBooster, collectionTotals, goldFrameShare, packHitProbability, shareOffers, tradeOffers, type OwnedMap } from '../calc'
 import { isFullPack, luckSummary, luckVerdict, onlyPacks, periodStart, scopeEvents } from '../stats'
 import type { GameEvent } from '../events/parse'
 import type { Booster, Card, HistoryEvent, PackSlotRates, Rarity, Wishlist } from '../types'
@@ -57,6 +57,8 @@ export interface WidgetSummary {
   total: number
   /** part des cartes avec une 2e copie (0..1) */
   pct2: number
+  /** part des ◆ à ◆◆◆ en 10 exemplaires ou plus, « cadres dorés » (0..1) */
+  pctGold: number
   /** jusqu'à 3 boosters, le meilleur d'abord ; vide si aucun booster n'a de carte manquante */
   boosters: WidgetBooster[]
   /** grand widget ; absent si l'appli ne l'a pas calculé */
@@ -84,6 +86,7 @@ export function widgetSummary(
     owned: t.owned,
     total: t.total,
     pct2: t.pct2,
+    pctGold: goldFrameShare(cards, owned).pct,
     boosters: ranked.map(({ b, a }) => ({
       id: b.id,
       label: `${b.setId} · ${b.name}`,
@@ -169,7 +172,7 @@ export function widgetDashboard(
 /** Valeurs arrondies : le widget n'est réécrit que si ce qu'il affiche change. */
 export function widgetKey(s: WidgetSummary): string {
   return JSON.stringify({
-    p: Math.round(s.pct * 1000), o: s.owned, t: s.total, p2: Math.round(s.pct2 * 100),
+    p: Math.round(s.pct * 1000), o: s.owned, t: s.total, p2: Math.round(s.pct2 * 100), g: Math.round(s.pctGold * 100),
     b: s.boosters.map((b) => [b.id, Math.round(b.pNew * 1000), b.missing, b.cards?.map((c) => c.id)]),
     d: s.dash && {
       ...s.dash,
