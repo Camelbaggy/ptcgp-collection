@@ -41,3 +41,12 @@ export const RARITY_LABEL: Record<Rarity, string> = {
   E1: '★', E2: '★★', E3: '★★★',
   S1: '✦', S2: '✦✦', C1: '♛', P: 'Promo',
 };
+
+/**
+ * Cadre doré du jeu : une carte ◆ à ◆◆◆ possédée en 10 exemplaires ou plus
+ * s'affiche avec un cadre doré (capture de Nicolas du 2026-12-22 : la carte à 10 l'a déjà).
+ */
+export const GOLD_FRAME = { rarities: ['D1', 'D2', 'D3'] as Rarity[], minQuantity: 10 };
+
+export const hasGoldFrame = (rarity: Rarity, quantity: number): boolean =>
+  quantity >= GOLD_FRAME.minQuantity && GOLD_FRAME.rarities.includes(rarity);

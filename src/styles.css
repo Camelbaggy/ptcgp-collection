@@ -14,6 +14,7 @@
   --ink: #17142e; --paper: #fff; --scrim: #000b; --on-green: #04281f; --on-yellow: #3a2800; --on-orange: #2a1600; --on-teal: #0e2a2a;
   --grad-brand: linear-gradient(135deg, #7c5cff, #ff5c9a); --grad-add: linear-gradient(135deg, #22c493, #12b5c9); --add-shadow: rgba(18,181,201,.3);
   --grad-hero: linear-gradient(120deg, #6a4be8 0%, #9a50f0 45%, #e0498c 100%); --grad-pack: linear-gradient(160deg, #8447c2, #2f8bff);
+  --grad-gold: repeating-linear-gradient(125deg, #b8860b 0 6%, #f5d76e 9%, #fff4c2 11%, #e9b93a 14%, #b8860b 20%);
   --gold: #f5b301; --track-on-dark: #ffffff1f; --card-back: #4b2a9c; --card-back-2: #3a2a7c;
   /* Tiers de la Méta (texte blanc, mêmes valeurs dans les deux thèmes). */
   --tier-S: #7a4fc4; --tier-0: #d6342c; --tier-1: #b85c05; --tier-2: #23724a; --tier-3: #5b6b8a;
@@ -149,6 +150,12 @@ textarea.input { padding: 10px 14px; }
 .tile.dim img, .tile.dim .tile-fallback { opacity: .4; filter: grayscale(.7); }
 .tile.disabled { opacity: .35; }
 .tile-fallback { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px; width: 100%; box-sizing: border-box; overflow: hidden; text-align: center; aspect-ratio: 63/88; border: 1px solid var(--border); border-radius: var(--r-s); background: linear-gradient(160deg, color-mix(in srgb, var(--sec) 12%, var(--surface-2)), var(--surface)); padding: 4px; font-size: var(--fs-1); } .tile-fallback small { font-size: var(--fs-1); }
+.tile-main { position: relative; }
+/* Cadre doré du jeu (◆ à ◆◆◆ possédées en 10 exemplaires ou plus) : anneau rayé posé sur le bord de l'image. */
+.tile-gold { position: absolute; top: 0; left: 0; width: 100%; aspect-ratio: 63/88; box-sizing: border-box; padding: 4.2%; border-radius: var(--r-s); background: var(--grad-gold); pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  box-shadow: inset 0 0 0 1px rgb(120 80 0 / .55); }
+.tile.dim .tile-gold { opacity: .4; }
 .tile-name { display: block; font-size: var(--fs-1); line-height: 1.2; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .badge { position: absolute; top: 4px; right: 4px; min-width: 26px; height: 26px; padding: 0 6px; border-radius: var(--r-pill); background: var(--sec); color: var(--on-sec); font-weight: 800; display: grid; place-items: center; pointer-events: none; box-shadow: 0 2px 6px #0007; }
 .minus { position: absolute; bottom: 22px; right: 4px; width: 44px; height: 44px; border-radius: var(--r-pill); border: 0; background: var(--scrim); color: var(--paper); cursor: pointer; display: grid; place-items: center; }
