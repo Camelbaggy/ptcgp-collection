@@ -4,7 +4,7 @@ import { dismissNewSetNotices } from '../../lib/db';
 import { estimatedBoosterIds, useNewSetNotices, useSets, useCards } from '../../lib/useData';
 import { translateEventName } from '../../lib/events/translate';
 import {
-  collectionTotals, packEvents,
+  collectionTotals, goldFrameShare, packEvents,
   shareOffers, targetCardOptions, tradeOffers,
 } from '../../lib/calc';
 import { RARITY_LABEL } from '../../lib/useData';
@@ -61,7 +61,7 @@ export default function Dashboard() {
     // Avec un profil Pokémon-Zone importé : packs à vie (comme Stats › À vie), sinon packs saisis dans l'appli.
     const pzPacks = pzStats?.data.counters.find((c) => c.key === 'packs-opened')?.value;
     const packs = pzPacks != null && pzStats ? pzPacks + packsAfter(d.history, pzStats.fetchedAt).length : packEvents(d.history).filter(isFullPack).length;
-    return { totals, topNew, targets, trade, share, packs, wishTotal: d.wishlist.length };
+    return { totals, topNew, targets, trade, share, packs, wishTotal: d.wishlist.length, gold: goldFrameShare(d.cards, d.owned) };
   }, [d, pzStats]);
 
   const bSet = (id: string) => d.boosterById.get(id)?.setId ?? setIdOf(id);
@@ -71,7 +71,7 @@ export default function Dashboard() {
   };
 
   if (!view) return <main className="ptc-page"><h1>Accueil</h1><p>Chargement…</p></main>;
-  const { totals, topNew, targets, trade, share, packs, wishTotal } = view;
+  const { totals, topNew, targets, trade, share, packs, wishTotal, gold } = view;
   const best = topNew[0];
   const alts = topNew.slice(1);
   const me = activeProfile();
@@ -127,7 +127,7 @@ export default function Dashboard() {
           </div>
           <p>{num(totals.owned)} cartes sur {num(totals.total)}{missing > 0 ? ` — plus que ${num(missing)} à trouver !` : ' — collection complète !'}</p>
           <div className="track" role="progressbar" aria-label="Complétion" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(totals.pct * 1000) / 10}><i style={{ width: `${Math.min(100, totals.pct * 100)}%` }} /></div>
-          <div className="hs"><span>{pct(totals.pct2)} avec 2e copie</span><span>{num(packs)} packs ouverts</span></div>
+          <div className="hs"><span>{pct(totals.pct2)} avec 2e copie</span><span>{num(packs)} packs ouverts</span>{gold.total > 0 && <span>{pct(gold.pct)} cadres dorés</span>}</div>
         </Link>
 
         <Link className="db-card db-add" to="/ajout">

@@ -1,7 +1,7 @@
 import type { Card, HistoryEvent, PackSlotRates, Rarity } from '../types';
 import type { OwnedMap } from './probability';
 import { approxVariancePerPack, expectedCountPerPack } from './probability';
-import { RARE_RARITIES, RARITY_ORDER, TRADE_RULES, type TradeRules } from './rules';
+import { GOLD_FRAME, RARE_RARITIES, RARITY_ORDER, TRADE_RULES, hasGoldFrame, type TradeRules } from './rules';
 
 export interface Completion { total: number; owned: number; owned2: number; pct: number; pct2: number; }
 
@@ -40,6 +40,17 @@ export function collectionTotals(cards: Card[], owned: OwnedMap): CollectionTota
   let copies = 0, duplicates = 0;
   for (const [id, q] of owned) if (ids.has(id) && q > 0) { copies += q; duplicates += Math.max(0, q - 1); }
   return { ...completion(cards, owned), copies, duplicates };
+}
+
+/** Cadres dorés : part des cartes ◆ à ◆◆◆ possédées en 10 exemplaires ou plus (`hasGoldFrame`). */
+export function goldFrameShare(cards: Card[], owned: OwnedMap): { gold: number; total: number; pct: number } {
+  let gold = 0, total = 0;
+  for (const c of cards) {
+    if (!GOLD_FRAME.rarities.includes(c.rarity)) continue;
+    total++;
+    if (hasGoldFrame(c.rarity, owned.get(c.id) ?? 0)) gold++;
+  }
+  return { gold, total, pct: total ? gold / total : 0 };
 }
 
 export interface DuplicateEntry { card: Card; quantity: number; spare: number; }
