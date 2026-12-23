@@ -127,7 +127,7 @@ export default function Dashboard() {
           </div>
           <p>{num(totals.owned)} cartes sur {num(totals.total)}{missing > 0 ? ` — plus que ${num(missing)} à trouver !` : ' — collection complète !'}</p>
           <div className="track" role="progressbar" aria-label="Complétion" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(totals.pct * 1000) / 10}><i style={{ width: `${Math.min(100, totals.pct * 100)}%` }} /></div>
-          <div className="hs"><span>{pct(totals.pct2)} avec 2e copie</span><span>{num(packs)} packs ouverts</span>{gold.total > 0 && <span>{pct(gold.pct)} cadres dorés</span>}</div>
+          <div className="hs"><span>{pct(totals.pct2)} doublons</span>{gold.total > 0 && <span>{pct(gold.pct)} dorés</span>}<span>{num(packs)} packs</span></div>
         </Link>
 
         <Link className="db-card db-add" to="/ajout">

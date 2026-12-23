@@ -71,8 +71,10 @@
 .ptc-page .db-hero p { margin: 0 0 16px; font-weight: 700; color: var(--paper); }
 .db-hero .track { height: 16px; border-radius: var(--r-pill); background: rgba(255,255,255,.28); overflow: hidden; }
 .db-hero .track i { display: block; height: 100%; border-radius: var(--r-pill); background: var(--paper); box-shadow: 0 0 0 3px rgba(255,255,255,.3); }
-.db-hero .hs { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
-.db-hero .hs span { background: rgba(255,255,255,.22); padding: 7px 14px; border-radius: var(--r-pill); font-weight: 800; font-size: var(--fs-3); }
+.db-hero .hs { display: flex; gap: 4px; margin-top: 16px; }
+@media (max-width: 380px) { .db-hero .hs { margin-left: -8px; margin-right: -8px; } }
+.db-hero .hs span { flex: 1 1 auto; min-width: 0; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: rgba(255,255,255,.22); padding: 7px 6px; border-radius: var(--r-pill); font-weight: 800; font-size: var(--fs-2); font-variant-numeric: tabular-nums; }
+@media (min-width: 440px) { .db-hero .hs { gap: 10px; } .db-hero .hs span { flex: 0 1 auto; padding: 7px 14px; font-size: var(--fs-3); } }
 
 .db-add { background: var(--grad-add); border: 0; color: var(--paper); display: flex; align-items: center; gap: 16px; box-shadow: 0 14px 34px var(--add-shadow); }
 .db-add .bi { width: 62px; height: 62px; border-radius: var(--r-l); background: rgba(255,255,255,.25); display: grid; place-items: center; flex: none; }
