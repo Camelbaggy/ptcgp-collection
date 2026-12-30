@@ -10,7 +10,7 @@ import { CATS, METHOD_LABEL, type AddCat, type AddMethod } from './methods'
 
 /** Ce que fait chaque méthode, en une ligne, selon la catégorie. */
 export const HINT: Partial<Record<`${AddCat}.${AddMethod}`, string>> = {
-  'booster.shot': 'Capture l\'écran de fin d\'ouverture : les cartes sont reconnues, tu vérifies puis valides.',
+  'booster.shot': 'Capture l\'écran de fin d\'ouverture : les cartes sont reconnues, tu vérifies puis valides. Tu peux choisir plusieurs captures d\'un coup : chacune compte pour un booster, seules les cartes incertaines te sont montrées.',
   'booster.manual': 'Tape le début du nom ou le numéro de chaque carte.',
   'booster.grid': 'Touche les cartes du booster dans la grille de l\'extension.',
   'boosters.screen': 'L\'appli filme le « Résumé ouverture » pendant que tu le fais défiler, puis lit tous les boosters.',
