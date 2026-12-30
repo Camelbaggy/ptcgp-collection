@@ -9,8 +9,8 @@ import { Filters } from '../../components/Filters'
 import { TypeAhead } from '../../components/TypeAhead'
 import { useToast } from '../../components/Toast'
 import { matchCard, useOwned, usePersisted } from '../../lib/useData'
-import type { Card, Rarity } from '../../lib/types'
-import ScreenshotImport from './ScreenshotImport'
+import type { Rarity } from '../../lib/types'
+import ScreenshotImport, { type ShotRead } from './ScreenshotImport'
 import { toastAndDeleteOrigins } from '../../lib/native/gallery'
 import { useBoosterChoice } from './boosterChoice'
 import { BoosterLine } from './SetChoice'
@@ -57,15 +57,20 @@ export default function PackEntry({ input: method, series }: { input: 'shot' | '
   const total = pack.length
 
   const add = (id: string) => setPack((p) => [...p, id])
-  const addFromShot = (got: Card[], origins: string[]) => {
-    if (!got.length) return
-    // booster contenant le plus de cartes reconnues (les rééditions des boosters de luxe gardent l'id d'origine)
-    const bId = pickBooster(got, curBooster?.id) ?? curBooster?.id
-    if (!bId) return
-    ch.switchBooster(bId)
-    const n = shots.length + 1
-    setShots((s) => [...s, { key: ++shotKey, boosterId: bId, cardIds: got.map((c) => c.id), origins }])
-    toast(n > 1 ? `${n}e booster prêt : vérifie puis valide les ${n}` : 'Booster prêt : vérifie puis valide')
+  const addFromShot = (reads: ShotRead[]) => {
+    const add: ShotPack[] = []
+    for (const { cards: got, origins } of reads) {
+      if (!got.length) continue
+      // booster contenant le plus de cartes reconnues (les rééditions des boosters de luxe gardent l'id d'origine)
+      const bId = pickBooster(got, curBooster?.id) ?? curBooster?.id
+      if (bId) add.push({ key: ++shotKey, boosterId: bId, cardIds: got.map((c) => c.id), origins })
+    }
+    if (!add.length) return
+    ch.switchBooster(add[add.length - 1].boosterId)
+    const n = shots.length + add.length
+    setShots((s) => [...s, ...add])
+    toast(add.length > 1 ? `${add.length} boosters prêts : vérifie puis valide les ${n}`
+      : n > 1 ? `${n}e booster prêt : vérifie puis valide les ${n}` : 'Booster prêt : vérifie puis valide')
   }
   const editShot = (key: number, f: (p: ShotPack) => ShotPack | null) =>
     setShots((s) => s.flatMap((p) => { if (p.key !== key) return [p]; const q = f(p); return q && q.cardIds.length ? [q] : [] }))
